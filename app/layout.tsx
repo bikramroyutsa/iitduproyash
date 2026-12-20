@@ -81,7 +81,7 @@ export default function RootLayout({
             </span>
             <span className="mx-2">·</span>
             <a
-              href="https://github.com/bikramroyutsa/iitdu-proyash"
+              href="https://github.com/bikramroyutsa/iitduproyash"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground underline underline-offset-2 hover:text-accent"

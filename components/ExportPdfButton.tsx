@@ -2,7 +2,7 @@
 
 import { FileDown } from "lucide-react";
 
-export const EXPAND_FOR_PRINT_EVENT = "iit-proyash:expand-for-print";
+export const EXPAND_FOR_PRINT_EVENT = "iitduproyash:expand-for-print";
 
 export default function ExportPdfButton() {
   const handleExport = () => {
