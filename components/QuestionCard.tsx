@@ -1,6 +1,8 @@
+"use client";
+
 import type { Question } from "@/lib/types";
 import SafeLatex from "./SafeLatex";
-import { Calendar, Award } from "lucide-react";
+import { Calendar, Award, Check } from "lucide-react";
 
 function formatMarks(marks: number | string): string {
   if (typeof marks === "number") {
@@ -12,14 +14,24 @@ function formatMarks(marks: number | string): string {
 export default function QuestionCard({
   question,
   index,
+  practiced = false,
+  onTogglePracticed,
 }: {
   question: Question;
   index: number;
+  practiced?: boolean;
+  onTogglePracticed?: (id: string) => void;
 }) {
   const isMidterm = question.exam === "Midterm";
 
   return (
-    <article className="rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+    <article
+      className={`rounded-2xl border bg-card p-5 shadow-xs sm:p-6 ${
+        practiced
+          ? "border-accent/50 bg-accent/[0.03] dark:bg-accent/[0.06]"
+          : "border-border"
+      }`}
+    >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-muted px-2 text-xs font-bold text-foreground">
@@ -48,12 +60,32 @@ export default function QuestionCard({
           )}
         </div>
 
-        {question.marks !== undefined && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-tag-violet-bg px-2.5 py-0.5 text-xs font-semibold text-tag-violet-text">
-            <Award className="h-3 w-3" />
-            {formatMarks(question.marks)}
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {question.marks !== undefined && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-tag-violet-bg px-2.5 py-0.5 text-xs font-semibold text-tag-violet-text">
+              <Award className="h-3 w-3" />
+              {formatMarks(question.marks)}
+            </span>
+          )}
+
+          {onTogglePracticed && (
+            <button
+              type="button"
+              onClick={() => onTogglePracticed(question.id)}
+              aria-pressed={practiced}
+              aria-label={practiced ? "Mark as not practiced" : "Mark as practiced"}
+              title={practiced ? "Practiced — click to undo" : "Mark as practiced"}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${
+                practiced
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border bg-background text-muted-foreground hover:border-accent/60 hover:text-accent"
+              }`}
+            >
+              <Check className={`h-3 w-3 ${practiced ? "stroke-[3]" : "opacity-60"}`} />
+              <span>{practiced ? "Practiced" : "Done"}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="text-[0.96rem] leading-relaxed text-foreground">
