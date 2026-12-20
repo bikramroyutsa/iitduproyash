@@ -23,17 +23,20 @@ export default function QuestionCard({
   onTogglePracticed?: (id: string) => void;
 }) {
   const isMidterm = question.exam === "Midterm";
+  const fadedCls = practiced
+    ? "opacity-50 grayscale transition-opacity duration-200 group-hover:opacity-75"
+    : "";
 
   return (
     <article
-      className={`rounded-2xl border bg-card p-5 shadow-xs sm:p-6 ${
+      className={`group rounded-2xl border p-5 sm:p-6 ${
         practiced
-          ? "border-accent/50 bg-accent/[0.03] dark:bg-accent/[0.06]"
-          : "border-border"
+          ? "border-border/70 bg-muted/70 shadow-none"
+          : "border-border bg-card shadow-xs"
       }`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={`flex flex-wrap items-center gap-2 ${fadedCls}`}>
           <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-muted px-2 text-xs font-bold text-foreground">
             {index + 1}
           </span>
@@ -62,7 +65,9 @@ export default function QuestionCard({
 
         <div className="flex items-center gap-2">
           {question.marks !== undefined && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-tag-violet-bg px-2.5 py-0.5 text-xs font-semibold text-tag-violet-text">
+            <span
+              className={`inline-flex items-center gap-1 rounded-full bg-tag-violet-bg px-2.5 py-0.5 text-xs font-semibold text-tag-violet-text ${fadedCls}`}
+            >
               <Award className="h-3 w-3" />
               {formatMarks(question.marks)}
             </span>
@@ -88,18 +93,20 @@ export default function QuestionCard({
         </div>
       </div>
 
-      <div className="text-[0.96rem] leading-relaxed text-foreground">
+      <div className={`text-[0.96rem] leading-relaxed text-foreground ${fadedCls}`}>
         <SafeLatex>{question.text}</SafeLatex>
       </div>
 
       {question.code && (
-        <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-muted p-4 font-mono text-[0.84rem] leading-relaxed text-foreground">
+        <pre
+          className={`mt-4 overflow-x-auto rounded-xl border border-border bg-muted p-4 font-mono text-[0.84rem] leading-relaxed text-foreground ${fadedCls}`}
+        >
           <code>{question.code}</code>
         </pre>
       )}
 
       {question.images && question.images.length > 0 && (
-        <div className="mt-4 space-y-3">
+        <div className={`mt-4 space-y-3 ${fadedCls}`}>
           {question.images.map((img, i) => (
             <figure
               key={`${question.id}-img-${i}`}
