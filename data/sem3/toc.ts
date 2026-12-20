@@ -15,6 +15,24 @@ export const tocCourse: Course = {
       description: "Conversions between RE, ε-NFA, NFA, and DFA; state minimization; transition tables; and real-world FA design.",
       questions: [
         {
+          id: "toc-2023-1a",
+          text: "For each of the following language construct a Deterministic Finite Automaton (DFA). The alphabet $\\Sigma$ is defined as a set of two symbols $\\{a, b\\}$.\n\n(i) $\\{ w \\mid w \\text{ has at least two } a\\text{'s and one } b \\}$\n(ii) $\\{ w \\mid w \\text{ has exactly one } b \\}$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 5,
+          originalRef: "1(a)",
+        },
+        {
+          id: "toc-2023-1b",
+          text: "Consider the following $\\varepsilon$-NFA:\n\n| | $\\varepsilon$ | a | b | c |\n| :--- | :---: | :---: | :---: | :---: |\n| $\\to p$ | $\\emptyset$ | $\\{p\\}$ | $\\{q\\}$ | $\\{r\\}$ |\n| $q$ | $\\{p\\}$ | $\\{q\\}$ | $\\{r\\}$ | $\\emptyset$ |\n| $*r$ | $\\{q\\}$ | $\\{r\\}$ | $\\emptyset$ | $\\{p\\}$ |\n\n(i) Compute the $\\varepsilon$-closure of each state.\n(ii) Give all the strings of length three or less accepted by this automaton.\n(iii) Convert the automaton to a DFA.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 5,
+          originalRef: "1(b)",
+        },
+        {
           id: "toc-2024-1a",
           text: "Convert the following regular expression $(L)$ to $\\varepsilon$-NFA and then convert the $\\varepsilon$-NFA to DFA.\n$$(0+1)^*11$$\nYou need to show all intermediate steps.",
           year: 2024,
@@ -55,6 +73,30 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 2,
           originalRef: "1(b)",
+        },
+        {
+          id: "toc-2023-3a",
+          text: "How can we determine two or more states are equivalent in DFA?",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 1,
+          originalRef: "3(a)",
+        },
+        {
+          id: "toc-2023-3b",
+          text: "Consider the following DFA:\n\ni. Draw the table of distinguishabilities for this automaton.\nii. Construct the minimum-state equivalent DFA.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "3(b)",
+          images: [
+            {
+              src: "/images/toc-2023-q3b-dfa.png",
+              alt: "6-state DFA (states a through f) for minimization",
+            },
+          ],
         },
         {
           id: "toc-2024-2a",
@@ -108,6 +150,15 @@ export const tocCourse: Course = {
           originalRef: "2(b)",
         },
         {
+          id: "toc-2023-2d",
+          text: "What do you mean by language of a DFA?",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "2(d)",
+        },
+        {
           id: "toc-2024-3d",
           text: "What do you mean by language of an NFA?",
           year: 2024,
@@ -123,6 +174,21 @@ export const tocCourse: Course = {
       title: "Regular Expressions & State Elimination",
       description: "State elimination technique, RE construction, English descriptions, laws, and applications.",
       questions: [
+        {
+          id: "toc-2023-2a",
+          text: "Consider the following NFA and find its regular expression using the state elimination technique.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "2(a)",
+          images: [
+            {
+              src: "/images/toc-2023-q2a-nfa.png",
+              alt: "5-state NFA (states 1 through 5) for state elimination",
+            },
+          ],
+        },
         {
           id: "toc-2024-3a",
           text: "Consider the DFA and find its regular expression using state elimination technique.\n\n| | 0 | 1 |\n| :--- | :---: | :---: |\n| $\\to q_1$ | $q_2$ | $q_1$ |\n| $q_2$ | $q_3$ | $q_1$ |\n| $*q_3$ | $q_3$ | $q_2$ |",
@@ -140,6 +206,21 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 5,
           originalRef: "2(a)",
+        },
+        {
+          id: "toc-2023-7c",
+          text: "Determine the regular expression for the languages accepted by the following automata (a), (b), and (c).",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "7(c)",
+          images: [
+            {
+              src: "/images/toc-2024-q4a-automata.png",
+              alt: "Three finite automata labeled (a), (b), and (c)",
+            },
+          ],
         },
         {
           id: "toc-2024-4a",
@@ -170,6 +251,24 @@ export const tocCourse: Course = {
           text: "Give a regular expression for a valid URL.",
           year: 2024,
           batch: "15 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "2(c)",
+        },
+        {
+          id: "toc-2023-2b",
+          text: "For each of the following regular expressions, write down three strings in the language generated by the expression, and give a short English description of the language. Assume $\\Sigma = \\{0, 1\\}$.\n\ni. $0^*10^*10^*10^*$\nii. $0^*(100^*)^*1^*$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "2(b)",
+        },
+        {
+          id: "toc-2023-2c",
+          text: "Give a regular expression to describe the email address of your batch.",
+          year: 2023,
+          batch: "14 Batch",
           exam: "Final",
           marks: 2,
           originalRef: "2(c)",
@@ -220,6 +319,15 @@ export const tocCourse: Course = {
           originalRef: "7(a)",
         },
         {
+          id: "toc-2023-3d",
+          text: "Discuss about possible applications of regular expression.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "3(d)",
+        },
+        {
           id: "toc-2024-5d",
           text: "Discuss about possible applications of regular expression.",
           year: 2024,
@@ -235,6 +343,15 @@ export const tocCourse: Course = {
       title: "Pumping Lemma & Closure Properties",
       description: "Proving non-regularity, non-context-freeness, and closure properties of regular languages.",
       questions: [
+        {
+          id: "toc-2023-3c",
+          text: "State the pumping lemma theorem for regular expression. Let $L = \\{ 0^n 1^{2n} \\mid n > 1 \\}$. Show that $L$ is not regular.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "3(c)",
+        },
         {
           id: "toc-2024-2b",
           text: "Show that the language $L = \\{ a^n b^n : n \\neq 0 \\}$ is not regular using pumping lemma.",
@@ -252,6 +369,15 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 3,
           originalRef: "3(a)",
+        },
+        {
+          id: "toc-2023-4c",
+          text: "Use CFL pumping lemma to show that the language $\\{ a^i b^j c^k \\mid i < j < k \\}$ is not context free.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "4(c)",
         },
         {
           id: "toc-2024-4c",
@@ -279,6 +405,15 @@ export const tocCourse: Course = {
       description: "Designing CFGs, leftmost/rightmost derivations, ambiguous grammars, and key definitions.",
       questions: [
         {
+          id: "toc-2023-4b",
+          text: "Write context free grammars that generate the following language. Use the alphabet $\\Sigma = \\{0, 1\\}$:\n$$\\{ w \\mid w \\text{ contains at least two occurrences of the substring } 101 \\}$$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "4(b)",
+        },
+        {
           id: "toc-2024-4b",
           text: "Write context free grammars that generate the following language. Use the alphabet $\\Sigma = \\{0, 1\\}$:\n$$\\{ w \\mid w \\text{ contains at least two occurrences of the substring } 101 \\}$$",
           year: 2024,
@@ -286,6 +421,15 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 3,
           originalRef: "4(b)",
+        },
+        {
+          id: "toc-2023-4d",
+          text: "Consider the following grammar:\n$$S \\to A1B$$\n$$A \\to 0A \\mid \\varepsilon$$\n$$B \\to 0B \\mid 1B \\mid \\varepsilon$$\nGive the leftmost and rightmost derivations of the string `00101`.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "4(d)",
         },
         {
           id: "toc-2024-4d",
@@ -306,6 +450,15 @@ export const tocCourse: Course = {
           originalRef: "4(b)",
         },
         {
+          id: "toc-2023-7b",
+          text: "Determine whether the grammar is ambiguous or not. Prove your answer. If the grammar is ambiguous, determine whether the language it generates is inherently ambiguous:\n$$S \\to AB$$\n$$A \\to aA \\mid abA \\mid \\varepsilon$$\n$$B \\to bB \\mid abB \\mid \\varepsilon$$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "7(b)",
+        },
+        {
           id: "toc-2025-4c",
           text: "Consider the following grammar:\n$$S \\to S + S \\mid S \\cdot S \\mid S^* \\mid (S) \\mid 0 \\mid 1 \\mid a \\mid c$$\nShow that this grammar is ambiguous and give its unambiguous form.",
           year: 2025,
@@ -313,6 +466,15 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 2,
           originalRef: "4(c)",
+        },
+        {
+          id: "toc-2023-4a",
+          text: "Define the following terms:\n(i) Sentential form\n(ii) Ambiguous grammar\n(iii) Yield of Parse tree",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "4(a)",
         },
         {
           id: "toc-2024-7b",
@@ -340,6 +502,15 @@ export const tocCourse: Course = {
           originalRef: "4(d)",
         },
         {
+          id: "toc-2023-6b",
+          text: "Consider the following grammar:\n$$S \\to ASA \\mid \\varepsilon$$\n$$A \\to aAS \\mid a$$\n$$B \\to SbS \\mid A \\mid bb$$\n\ni) Are there any useless symbols? Eliminate them if so.\nii) Eliminate $\\varepsilon$-productions.\niii) Eliminate unit productions.\niv) Put the grammar into CNF.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "6(b)",
+        },
+        {
           id: "toc-2024-6b",
           text: "Consider the following grammar:\n$$S \\to ASA \\mid \\varepsilon$$\n$$A \\to aAS \\mid a$$\n$$B \\to SbS \\mid A \\mid bb$$\n\ni) Are there any useless symbols? Eliminate them if so.\nii) Eliminate $\\varepsilon$-productions.\niii) Eliminate unit productions.\niv) Put the grammar into CNF.",
           year: 2024,
@@ -356,6 +527,15 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 5,
           originalRef: "6(b)",
+        },
+        {
+          id: "toc-2023-6c",
+          text: "Consider the following productions of a CNF grammar $G$:\n$$S \\to AB \\mid BC$$\n$$A \\to BA \\mid a$$\n$$B \\to CC \\mid b$$\n$$C \\to AB \\mid a$$\nUsing CYK algorithm, determine whether the string `'abbaba'` is in $L(G)$ or not?",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "6(c)",
         },
         {
           id: "toc-2024-6c",
@@ -383,6 +563,15 @@ export const tocCourse: Course = {
       description: "Designing PDAs, equivalence of empty stack and final state acceptance, CFG-to-PDA conversion, and applications.",
       questions: [
         {
+          id: "toc-2023-5a",
+          text: "Design a PDA to accept the following language:\n$$\\{ 0^n 1^n \\mid n \\ge 1 \\}$$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "5(a)",
+        },
+        {
           id: "toc-2024-5a",
           text: "Design a PDA to accept the following language:\n$$\\{ 0^n 1^n \\mid n \\ge 1 \\}$$",
           year: 2024,
@@ -399,6 +588,15 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 4,
           originalRef: "5(a)",
+        },
+        {
+          id: "toc-2023-5b",
+          text: "What do you mean by language of a PDA?",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "5(b)",
         },
         {
           id: "toc-2024-5b",
@@ -419,6 +617,15 @@ export const tocCourse: Course = {
           originalRef: "5(b)",
         },
         {
+          id: "toc-2023-5c",
+          text: "Prove that \"If $L = N(P_N)$ for some PDA $P_N = (Q, \\Sigma, \\Gamma, \\delta_N, q_0, Z_0)$ then there is a PDA $P_F$, such that $L = L(P_F)$\".",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "5(c)",
+        },
+        {
           id: "toc-2024-5c",
           text: "Prove that \"If $L = N(P_N)$ for some PDA $P_N = (Q, \\Sigma, \\Gamma, \\delta_N, q_0, Z_0)$ then there is a PDA $P_F$, such that $L = L(P_F)$\".",
           year: 2024,
@@ -437,6 +644,15 @@ export const tocCourse: Course = {
           originalRef: "5(c)",
         },
         {
+          id: "toc-2023-6a",
+          text: "Convert the following grammar to PDA:\n$$I \\to a \\mid b \\mid Ia \\mid Ib \\mid I0 \\mid I1$$\n$$E \\to I \\mid E * E \\mid E + E \\mid (E)$$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "6(a)",
+        },
+        {
           id: "toc-2024-6a",
           text: "Convert the following grammar to PDA:\n$$I \\to a \\mid b \\mid Ia \\mid Ib \\mid I0 \\mid I1$$\n$$E \\to I \\mid E * E \\mid E + E \\mid (E)$$",
           year: 2024,
@@ -453,6 +669,22 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 2,
           originalRef: "6(a)",
+        },
+      ],
+    },
+    {
+      id: "turing-machines",
+      title: "Turing Machines",
+      description: "Designing Turing machines (14 Batch · SE 312).",
+      questions: [
+        {
+          id: "toc-2023-7a",
+          text: "Design a Turing machine for $ww^R$, where $w$ is a string of `0`'s and `1`'s.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "7(a)",
         },
       ],
     },

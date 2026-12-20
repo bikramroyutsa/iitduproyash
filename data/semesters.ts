@@ -4,6 +4,7 @@ import { networkingCourse } from "./sem3/networking";
 import { tocCourse } from "./sem3/toc";
 import { linearAlgebraCourse } from "./sem3/linear-algebra";
 import { buscomCourse } from "./sem3/buscom";
+import { ooc2Course } from "./sem3/ooc2";
 
 export const SEMESTERS: Semester[] = [
   {
@@ -32,7 +33,7 @@ export const SEMESTERS: Semester[] = [
     ordinal: "3rd Semester",
     yearLabel: "2nd Year · 2-1",
     title: "3rd Semester",
-    description: "Previous year midterm and final questions from 15 Batch (2024) and 16 Batch (2025).",
+    description: "Previous year midterm and final questions from 14 Batch (2023), 15 Batch (2024), and 16 Batch (2025).",
     available: true,
     courses: [
       algorithmsCourse,
@@ -40,6 +41,7 @@ export const SEMESTERS: Semester[] = [
       tocCourse,
       linearAlgebraCourse,
       buscomCourse,
+      ooc2Course,
     ],
   },
   {

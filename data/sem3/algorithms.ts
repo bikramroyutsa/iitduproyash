@@ -15,6 +15,15 @@ export const algorithmsCourse: Course = {
       description: "Big-O pitfalls, Master theorem/recurrences, code complexity, and amortized analysis of stack & binary counter.",
       questions: [
         {
+          id: "algo-2023-1a",
+          text: "What do you understand by the complexity of an algorithm? Explain with example.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "1(a)",
+        },
+        {
           id: "algo-2024-2a",
           text: "Explain why the statement, \"The running time of algorithm A is at least $O(n^2)$,\" is meaningless.",
           year: 2024,
@@ -31,6 +40,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 2,
           originalRef: "2(a)",
+        },
+        {
+          id: "algo-2023-1b",
+          text: "Find the complexity of the following recurrences:\n\ni. $T(n) = T\\left(\\frac{9n}{10}\\right) + n$\nii. $T(n) = 2T\\left(\\frac{n}{4}\\right) + \\sqrt{n}$\n\nAssume that $T(n)$ is constant for $n \\le 2$.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "1(b)",
         },
         {
           id: "algo-2024-2b",
@@ -70,6 +88,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 3,
           originalRef: "1(b)",
+        },
+        {
+          id: "algo-2023-1c",
+          text: "A Stack supports the following operations:\n• `PUSH(S, x)`: pushes object `x` onto stack `S`.\n• `POP(S)`: pops the topmost object from the stack `S`.\n• `MULTIPOP(S, k)`: pops the topmost `k` objects or pops the entire stack if it contains fewer than `k` objects.\n\nFind the amortized cost of each stack operations. Explain your answer.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "1(c)",
         },
         {
           id: "algo-2024-2c",
@@ -139,6 +166,15 @@ export const algorithmsCourse: Course = {
           originalRef: "3(a)",
         },
         {
+          id: "algo-2023-3c",
+          text: "Institute of Information Technology (IIT), University of Dhaka (DU) has a High Performance Computing (HPC) machine and there are $n$ students who need to use it for their research. The problem is the machine can be used by a single student at a time. Therefore, the director of the IIT asked the students to provide the time interval on which they want to use the machine. After consulting their class routine, each student provides her/his preferred time interval $\\{s_i, f_i\\}$ (i.e. $\\{9\\text{am}, 2\\text{pm}\\}$ means that student wants to use the machine from 9am to 2pm). Now the director needs your help to find a schedule that will facilitate the maximum number of students to use the machine. Write an algorithm to solve the problem.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "3(c)",
+        },
+        {
           id: "algo-2024-5a",
           text: "Institute of Information Technology (IIT), University of Dhaka (DU) has a High Performance Computing (HPC) machine and there are $n$ students who need to use it for their research. The problem is the machine can be used by a single student at a time. Therefore, the director of the IIT asked the students to provide the time interval on which they want to use the machine. After consulting their class routine, each student provides her/his preferred time interval $\\{s_i, f_i\\}$ (i.e. $\\{9\\text{ am}, 2\\text{ pm}\\}$ means that the student wants to use the machine from 9 am to 2 pm). Now the director needs your help to find a schedule that will facilitate the maximum number of students to use the machine. Write an algorithm to solve the problem.",
           year: 2024,
@@ -163,6 +199,15 @@ export const algorithmsCourse: Course = {
       title: "Dynamic Programming (LIS, LCS, Knapsack, Edit Distance, MCM & Coin Change)",
       description: "Memoization, LIS, LCS, movie similarity, 0-1 knapsack, matrix chain multiplication, edit distance, and coin change.",
       questions: [
+        {
+          id: "algo-2023-3a",
+          text: "What is memoization? In practice, why the memoized version of a dynamic algorithm may perform better than the iterative version?",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "3(a)",
+        },
         {
           id: "algo-2024-4a",
           text: "What is memoization? In practice, why the memoized version of a dynamic algorithm may perform better than the iterative version?",
@@ -270,6 +315,15 @@ export const algorithmsCourse: Course = {
       description: "KMP prefix function table and string-matching finite automaton.",
       questions: [
         {
+          id: "algo-2023-3b",
+          text: "Use KMP algorithm to construct the prefix function table for the following pattern:\n`ababbabbababbabb`",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "3(b)",
+        },
+        {
           id: "algo-2024-4b",
           text: "Use the KMP algorithm to construct the prefix function table for the following pattern:\n`ababbabbababbabb`",
           year: 2024,
@@ -374,6 +428,15 @@ export const algorithmsCourse: Course = {
       description: "Optimal substructure, Dijkstra limitations & properties, Bellman-Ford iterations/negative cycles, and Floyd-Warshall matrices.",
       questions: [
         {
+          id: "algo-2023-4a",
+          text: "Define the optimal substructure properties of the shortest path problems.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "4(a)",
+        },
+        {
           id: "algo-2024-5c",
           text: "Define the optimal substructure properties of the shortest path problems.",
           year: 2024,
@@ -381,6 +444,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 3,
           originalRef: "5(c)",
+        },
+        {
+          id: "algo-2023-7a",
+          text: "Suppose $T$ is the shortest path from $s$ to $t$ in a graph using Dijkstra's Algorithm. After adding additional cost $c > 0$ to every edge of the graph, do you think $T$ is still a shortest path in the modified graph? Justify your answer.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "7(a)",
         },
         {
           id: "algo-2024-7a",
@@ -443,6 +515,21 @@ export const algorithmsCourse: Course = {
           originalRef: "5(b)",
         },
         {
+          id: "algo-2023-4b",
+          text: "Run the **Floyd-Warshall** algorithm on the following weighted, directed graph. Show the distance matrix $D^{(k)}$ that results for each iteration of the outer loop.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 6,
+          originalRef: "4(b)",
+          images: [
+            {
+              src: "/images/algo-2025-mid-q2-floyd-warshall.png",
+              alt: "Weighted directed graph with vertices 1 through 6 for Floyd-Warshall algorithm",
+            },
+          ],
+        },
+        {
           id: "algo-2025-mid-2",
           text: "Run the **Floyd-Warshall** algorithm on the following weighted, directed graph. Show the distance matrix $D^{(k)}$ that results for each iteration of the outer loop.",
           year: 2025,
@@ -465,6 +552,24 @@ export const algorithmsCourse: Course = {
       description: "Max-flow min-cut theorem, residual network, finding min cut, and maximum bipartite matching.",
       questions: [
         {
+          id: "algo-2023-2a",
+          text: "Facebook is planning to improve their connection with Finland. So, they are investigating the maximum flow of packets (small segment of a larger message) from Singapore to Finland. Currently, packets can traverse from the router of Singapore to the router of India and China. Singapore can send **8** and **6** packets per second to India and China respectively. Besides, the router of China can also send **13** packets per second to India. Lastly, the router of Finland can receive **9** and **11** packets per second from the router of India and China respectively.\n\nThe capacities of the routers are also given below:\n• Singapore: 12\n• India: 7\n• China: 4\n• Finland: 23\n\nIn this context, identify the maximum flow. Print the residual graph after each step.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 8,
+          originalRef: "2(a)",
+        },
+        {
+          id: "algo-2023-5a",
+          text: "Define the terms: **Flow**, **Cut**. Write down the **Maxflow-Mincut theorem**. Suppose, in a flow network maximum flow has already been calculated. Give an idea to find the Minimum cut from that result.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 6,
+          originalRef: "5(a)",
+        },
+        {
           id: "algo-2024-6b",
           text: "Define the terms: **Flow**, **Cut**. Write down the **Maxflow-Mincut theorem**. Suppose, in a flow network maximum flow has already been calculated. Give an idea to find the Minimum cut from that result.",
           year: 2024,
@@ -472,6 +577,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 6,
           originalRef: "6(b)",
+        },
+        {
+          id: "algo-2023-5b",
+          text: "Consider the bipartite graph $G = (V, E, U)$, with vertex sets $V = \\{a, b, c, d\\}$ and $U = \\{e, f, g, h\\}$, and edges $E = \\{af, bg, bh, ce, cf, cg, ch, dg\\}$. Start from the matching consisting edges $af, bg, ch$ and find a maximum matching for this graph.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "5(b)",
         },
         {
           id: "algo-2024-6c",
@@ -504,6 +618,21 @@ export const algorithmsCourse: Course = {
       title: "Convex Hull (Computational Geometry) & NP-Completeness",
       description: "Graham scan convex hull, point-in-polygon, P, NP-Hard, NP-Completeness, and Clique proof.",
       questions: [
+        {
+          id: "algo-2023-7b",
+          text: "Consider the following set of points. Find the convex hull of these points using the **Graham scan algorithm** starting from **A**. Show all of your work and list the points in the order they appear on the convex hull.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 3,
+          originalRef: "7(b)",
+          images: [
+            {
+              src: "/images/algo-2024-q7c-convex-hull-grid.png",
+              alt: "2D coordinate grid with points A through I for Graham scan convex hull",
+            },
+          ],
+        },
         {
           id: "algo-2024-7c",
           text: "Consider the following set of points. Find the convex hull of these points using the **Graham scan algorithm** starting from **A**. Show all of your work and list the points in the order they appear on the convex hull.",
@@ -538,6 +667,24 @@ export const algorithmsCourse: Course = {
           originalRef: "7(b)",
         },
         {
+          id: "algo-2023-2b",
+          text: "Differentiate between **NP hard** and **NP complete** problem.",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 2,
+          originalRef: "2(b)",
+        },
+        {
+          id: "algo-2023-7c",
+          text: "Define the following:\n\n(i) Polynomial time problems\n(ii) NP Hard Problems\n(iii) NP-Completeness",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "7(c)",
+        },
+        {
           id: "algo-2024-7d",
           text: "Define the following:\n\ni. Polynomial time problems\nii. NP Hard Problems\niii. NP-Completeness",
           year: 2024,
@@ -554,6 +701,31 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 6,
           originalRef: "5(c)",
+        },
+      ],
+    },
+    {
+      id: "linear-programming-and-simplex",
+      title: "Linear Programming & Simplex Method",
+      description: "LP formulation and Simplex method (14 Batch · CSE 301).",
+      questions: [
+        {
+          id: "algo-2023-6a",
+          text: "A farmer has 10 acres to plant in wheat and rye. He has to plant at least 7 acres. However, he has only \\$1200 to spend and each acre of wheat costs \\$200 to plant and each acre of rye cost \\$100 to plant. Moreover, the farmer has to get the planting done in 12 hours and it takes an hour to plant an acre of wheat and 2 hours to plant an acre of rye. If the profit is \\$500 per acre of wheat and \\$300 per acre of rye, how many acres of each should be planned to maximize profits?",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 4,
+          originalRef: "6(a)",
+        },
+        {
+          id: "algo-2023-6b",
+          text: "Using the **Simplex method**, calculate the optimal value and an optimal solution to the following LP problem:\n\n$$\\begin{aligned} \\text{Maximize} \\quad & p = \\left(\\frac{1}{2}\\right)x + 3y + z + 4w \\\\ \\text{s.t.} \\quad & x + y + z + w \\le 40 \\\\ & 2x + y - z - w \\ge 10 \\\\ & w - y \\ge 10 \\\\ & x, y, z, w \\ge 0 \\end{aligned}$$",
+          year: 2023,
+          batch: "14 Batch",
+          exam: "Final",
+          marks: 6,
+          originalRef: "6(b)",
         },
       ],
     },

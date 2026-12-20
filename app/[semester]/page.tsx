@@ -9,6 +9,7 @@ import {
   Sigma,
   MessageSquareText,
   BookOpen,
+  Code2,
 } from "lucide-react";
 import {
   getAvailableSemesters,
@@ -23,6 +24,7 @@ const COURSE_ICONS: Record<string, typeof Cpu> = {
   toc: GitBranch,
   "linear-algebra": Sigma,
   buscom: MessageSquareText,
+  "ooc-2": Code2,
 };
 
 export function generateStaticParams() {
