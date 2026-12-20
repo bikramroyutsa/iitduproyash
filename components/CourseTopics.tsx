@@ -2,13 +2,22 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
-import type { TopicGroup } from "@/lib/types";
+import type { Course, TopicGroup } from "@/lib/types";
 import { usePracticed } from "@/lib/usePracticed";
 import QuestionCard from "./QuestionCard";
 import TopicAnalysis from "./TopicAnalysis";
+import ExamPaperPrintView from "./ExamPaperPrintView";
 import { EXPAND_FOR_PRINT_EVENT } from "./ExportPdfButton";
 
-export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
+export default function CourseTopics({
+  course,
+  semesterTitle,
+  topics,
+}: {
+  course: Course;
+  semesterTitle: string;
+  topics: TopicGroup[];
+}) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [selectedBatch, setSelectedBatch] = useState<string>("all");
   const { practiced, togglePracticed } = usePracticed();
@@ -58,9 +67,10 @@ export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Controls: Batch quick filter + Topic jump links */}
-      <div className="space-y-4 print:hidden">
+    <>
+      <div className="space-y-8 print:hidden">
+        {/* Controls: Batch quick filter + Topic jump links */}
+        <div className="space-y-4">
         {batchOptions.batches.length > 1 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-semibold text-muted-foreground">
@@ -187,6 +197,15 @@ export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
           );
         })}
       </div>
-    </div>
+      </div>
+
+      {/* Dedicated A4 exam-paper layout used only when printing/exporting PDF */}
+      <ExamPaperPrintView
+        course={course}
+        topics={filteredTopics}
+        semesterTitle={semesterTitle}
+        selectedBatch={selectedBatch}
+      />
+    </>
   );
 }

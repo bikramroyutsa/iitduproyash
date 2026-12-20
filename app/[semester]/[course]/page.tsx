@@ -49,8 +49,8 @@ export default async function CoursePage({
 
   return (
     <div className="space-y-6">
-      {/* Breadcrumb + Header */}
-      <div>
+      {/* Breadcrumb + Header (hidden on print — ExamPaperPrintView renders the authentic header) */}
+      <div className="print:hidden">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-muted-foreground"
@@ -94,7 +94,11 @@ export default async function CoursePage({
       </div>
 
       {/* Topic jump links + collapsible topic sections */}
-      <CourseTopics topics={course.topics} />
+      <CourseTopics
+        course={course}
+        semesterTitle={semester.title}
+        topics={course.topics}
+      />
 
       <div className="border-t border-border pt-6 print:hidden">
         <Link

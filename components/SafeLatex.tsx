@@ -38,6 +38,7 @@ function findEndOfMath(delimiter: string, text: string, startIndex: number): num
 function esc(text: string): string {
   return escapeHtml(text)
     .replace(/\*\*([^\n*](?:[^\n]*?[^\n*])?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^\*])\*([^\n*](?:[^\n]*?[^\n*])?)\*(?!\*)/g, "$1<em>$2</em>")
     .replace(/`([^`\n]+)`/g, '<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] border border-border">$1</code>');
 }
 
