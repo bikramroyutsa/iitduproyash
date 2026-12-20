@@ -161,9 +161,11 @@
 
   --color-practice-hero: var(--practice-hero);
 
-  --font-sans: "Times New Roman", var(--font-tinos), Times, Georgia, serif;
+  --font-sans: var(--font-geist-sans), var(--font-bengali-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Times New Roman", var(--font-tinos), Times, Georgia, serif;
+  --font-display-bengali: var(--font-bengali-display);
+  --font-body-bengali: var(--font-bengali-body);
 }
 
 * {
@@ -179,15 +181,14 @@ html {
 
 @layer base {
   h1, h2, h3 {
-    font-family: "Times New Roman", var(--font-tinos), Times, Georgia, serif;
+    font-family: var(--font-geist-sans), var(--font-bengali-display), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: "Times New Roman", var(--font-tinos), Times, Georgia, serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   min-height: 100vh;
 }
