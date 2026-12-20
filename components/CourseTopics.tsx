@@ -5,6 +5,7 @@ import { ChevronDown, Check } from "lucide-react";
 import type { TopicGroup } from "@/lib/types";
 import { usePracticed } from "@/lib/usePracticed";
 import QuestionCard from "./QuestionCard";
+import TopicAnalysis from "./TopicAnalysis";
 
 export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
@@ -88,6 +89,8 @@ export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
             })}
           </div>
         )}
+
+        <TopicAnalysis topics={filteredTopics} onSelectTopic={expandAndJump} />
 
         <div className="flex flex-wrap gap-2">
           {filteredTopics.map((topic) => {
