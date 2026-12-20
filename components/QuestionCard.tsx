@@ -24,15 +24,15 @@ export default function QuestionCard({
 }) {
   const isMidterm = question.exam === "Midterm";
   const fadedCls = practiced
-    ? "opacity-50 grayscale transition-opacity duration-200 group-hover:opacity-75"
+    ? "opacity-50 grayscale transition-opacity duration-200 group-hover:opacity-75 print:opacity-100 print:grayscale-0"
     : "";
 
   return (
     <article
-      className={`group rounded-2xl border p-5 sm:p-6 ${
+      className={`rounded-2xl border p-5 sm:p-6 print:break-inside-avoid print:border-zinc-300 print:bg-white print:shadow-none ${
         practiced
-          ? "border-border/70 bg-muted/70 shadow-none"
-          : "border-border bg-card shadow-xs"
+          ? "group border-border/70 bg-muted/70 shadow-none"
+          : "group border-border bg-card shadow-xs"
       }`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -80,7 +80,7 @@ export default function QuestionCard({
               aria-pressed={practiced}
               aria-label={practiced ? "Mark as not practiced" : "Mark as practiced"}
               title={practiced ? "Practiced — click to undo" : "Mark as practiced"}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${
+              className={`print:hidden inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${
                 practiced
                   ? "border-accent bg-accent text-accent-foreground"
                   : "border-border bg-background text-muted-foreground hover:border-accent/60 hover:text-accent"

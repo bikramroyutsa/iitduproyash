@@ -1,16 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import type { TopicGroup } from "@/lib/types";
 import { usePracticed } from "@/lib/usePracticed";
 import QuestionCard from "./QuestionCard";
 import TopicAnalysis from "./TopicAnalysis";
+import { EXPAND_FOR_PRINT_EVENT } from "./ExportPdfButton";
 
 export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [selectedBatch, setSelectedBatch] = useState<string>("all");
   const { practiced, togglePracticed } = usePracticed();
+
+  useEffect(() => {
+    const expandAll = () => setCollapsed({});
+    window.addEventListener(EXPAND_FOR_PRINT_EVENT, expandAll);
+    window.addEventListener("beforeprint", expandAll);
+    return () => {
+      window.removeEventListener(EXPAND_FOR_PRINT_EVENT, expandAll);
+      window.removeEventListener("beforeprint", expandAll);
+    };
+  }, []);
 
   // Derive available batches + counts from the course's questions
   const batchOptions = useMemo(() => {
@@ -49,7 +60,7 @@ export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
   return (
     <div className="space-y-8">
       {/* Controls: Batch quick filter + Topic jump links */}
-      <div className="space-y-4">
+      <div className="space-y-4 print:hidden">
         {batchOptions.batches.length > 1 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-semibold text-muted-foreground">
@@ -139,7 +150,7 @@ export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
                   )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2 pt-1">
+                <div className="flex shrink-0 items-center gap-2 pt-1 print:hidden">
                   {doneCount > 0 && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
                       <Check className="h-3 w-3 stroke-[2.5]" />

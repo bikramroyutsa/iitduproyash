@@ -8,6 +8,7 @@ import {
   getCourseYears,
 } from "@/data/semesters";
 import CourseTopics from "@/components/CourseTopics";
+import ExportPdfButton from "@/components/ExportPdfButton";
 
 export function generateStaticParams() {
   const params: { semester: string; course: string }[] = [];
@@ -84,15 +85,18 @@ export default async function CoursePage({
           )}
         </div>
 
-        <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {course.title}
-        </h1>
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {course.title}
+          </h1>
+          <ExportPdfButton />
+        </div>
       </div>
 
       {/* Topic jump links + collapsible topic sections */}
       <CourseTopics topics={course.topics} />
 
-      <div className="border-t border-border pt-6">
+      <div className="border-t border-border pt-6 print:hidden">
         <Link
           href={`/${semester.slug}`}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
