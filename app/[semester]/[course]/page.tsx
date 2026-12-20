@@ -82,9 +82,6 @@ export default async function CoursePage({
         <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {course.title}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {course.description}
-        </p>
       </div>
 
       {/* Topic jump links + collapsible topic sections */}

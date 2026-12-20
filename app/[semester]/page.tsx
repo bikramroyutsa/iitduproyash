@@ -105,9 +105,6 @@ export default async function SemesterPage({
                 <h2 className="mt-4 text-xl font-bold tracking-tight text-foreground group-hover:text-accent">
                   {course.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {course.description}
-                </p>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">

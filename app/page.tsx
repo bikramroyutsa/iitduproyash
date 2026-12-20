@@ -12,6 +12,9 @@ export default function HomePage() {
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Previous Year Questions
         </h1>
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+          Organized topic-by-topic from seniors&apos; midterm and final exams, with diagrams, year, and marks right beside every question.
+        </p>
       </section>
 
       {/* Semesters section */}
