@@ -76,7 +76,18 @@ export default function RootLayout({
             {children}
           </main>
           <footer className="print:hidden border-t border-border py-6 text-center text-xs text-muted-foreground">
-            IITDU Proyash · Previous Year Questions for BSSE, Institute of Information Technology, DU
+            <span>
+              IITDU Proyash · Previous Year Questions for BSSE, Institute of Information Technology, DU
+            </span>
+            <span className="mx-2">·</span>
+            <a
+              href="https://github.com/bikramroyutsa/iitdu-proyash"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-2 hover:text-accent"
+            >
+              GitHub
+            </a>
           </footer>
         </Providers>
       </body>
