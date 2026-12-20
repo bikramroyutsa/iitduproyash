@@ -33,7 +33,7 @@ export const SEMESTERS: Semester[] = [
     ordinal: "3rd Semester",
     yearLabel: "2nd Year · 2-1",
     title: "3rd Semester",
-    description: "Previous year midterm and final questions from 14 Batch (2023), 15 Batch (2024), and 16 Batch (2025).",
+    description: "Previous year midterm and final questions from 14 Batch (2023), 15 Batch (2024), 16 Batch (2025), and 17 Batch (2026).",
     available: true,
     courses: [
       algorithmsCourse,

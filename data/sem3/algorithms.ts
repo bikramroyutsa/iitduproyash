@@ -42,6 +42,15 @@ export const algorithmsCourse: Course = {
           originalRef: "2(a)",
         },
         {
+          id: "algo-2026-mid1-1a",
+          text: "Two algorithms have running time $T(n) = 2T\\left(\\frac{n}{4}\\right) + \\sqrt{n}$ and $T(n) = T(n-1) + n$ respectively. Which algorithm is faster? Justify your answer.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-1 1(a)",
+        },
+        {
           id: "algo-2023-1b",
           text: "Find the complexity of the following recurrences:\n\ni. $T(n) = T\\left(\\frac{9n}{10}\\right) + n$\nii. $T(n) = 2T\\left(\\frac{n}{4}\\right) + \\sqrt{n}$\n\nAssume that $T(n)$ is constant for $n \\le 2$.",
           year: 2023,
@@ -108,6 +117,21 @@ export const algorithmsCourse: Course = {
           originalRef: "2(c)",
         },
         {
+          id: "algo-2026-mid1-1c",
+          text: "Consider the following increment operation of a binary counter. How many bit assignments do we have to do in the worst-case to perform `Increment(A)`? Perform an amortized analysis and explain your answer.",
+          code: `Increment(A)
+1. i ← 0
+2. while i < k and A[i] = 1 do
+3.     A[i] ← 0
+4.     i ← i + 1
+5. if i < k then A[i] ← 1`,
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 3,
+          originalRef: "Mid-1 1(c)",
+        },
+        {
           id: "algo-2025-2b",
           text: "Consider the following increment operation of a binary counter. How many bit assignments do we have to do in the worst-case to perform `Increment(A)`? Perform an amortized analysis and explain your answer.",
           code: `Increment(A)
@@ -121,6 +145,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 4,
           originalRef: "2(b)",
+        },
+        {
+          id: "algo-2026-mid1-1d",
+          text: "Write down the differences between dynamic programming algorithms and greedy algorithms.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-1 1(d)",
         },
         {
           id: "algo-2024-2d",
@@ -184,6 +217,15 @@ export const algorithmsCourse: Course = {
           originalRef: "5(a)",
         },
         {
+          id: "algo-2026-mid1-1b",
+          text: "Define prefix codes. With an appropriate example, explain the importance of prefix codes.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 3,
+          originalRef: "Mid-1 1(b)",
+        },
+        {
           id: "algo-2025-1c",
           text: "i. Define prefix codes. With an appropriate example, explain the importance of prefix codes.\nii. Nine characters appear in a text file with the following frequencies. Generate prefix codes for them.\n\n| Characters | A | L | G | O | R | I | T | H | M |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| Frequencies | 3 | 21 | 23 | 15 | 5 | 8 | 8 | 13 | 22 |",
           year: 2025,
@@ -199,6 +241,15 @@ export const algorithmsCourse: Course = {
       title: "Dynamic Programming (LIS, LCS, Knapsack, Edit Distance, MCM & Coin Change)",
       description: "Memoization, LIS, LCS, movie similarity, 0-1 knapsack, matrix chain multiplication, edit distance, and coin change.",
       questions: [
+        {
+          id: "algo-2026-mid1-2a",
+          text: "What is memoization? In practice, why the memoized version of a dynamic algorithm may perform better than the iterative version?",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-1 2(a)",
+        },
         {
           id: "algo-2023-3a",
           text: "What is memoization? In practice, why the memoized version of a dynamic algorithm may perform better than the iterative version?",
@@ -290,6 +341,15 @@ export const algorithmsCourse: Course = {
           originalRef: "3(c)",
         },
         {
+          id: "algo-2026-mid1-2b",
+          text: "You are given two strings $X =$ `\"INTENTION\"` and $Y =$ `\"EXECUTION\"`. Find the minimum number of operations required to convert $X$ to $Y$.\n\nThe following operations are permitted (all have equal costs):\n• Insert a character at any position of the string.\n• Remove any character from the string.\n• Replace any character from the string with any other character.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 5,
+          originalRef: "Mid-1 2(b)",
+        },
+        {
           id: "algo-2024-4c",
           text: "Given two strings `EXECUTION` and `INTENTION`, find the minimum number of operations required to convert `EXECUTION` to `INTENTION`.\nYou have the following three operations permitted on a string:\n• Insert a character\n• Delete a character\n• Replace a character",
           year: 2024,
@@ -348,6 +408,69 @@ export const algorithmsCourse: Course = {
       title: "Graph Traversal, Topological Sort, SCC & Minimum Spanning Tree",
       description: "Topological order, DAG/SCC examples, DFS tree & edge classification, and Prim's MST algorithm.",
       questions: [
+        {
+          id: "algo-2026-mid1-2c",
+          text: "Write down the comparative advantages and disadvantages of adjacency matrix and adjacency list representations of graphs.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 3,
+          originalRef: "Mid-1 2(c)",
+        },
+        {
+          id: "algo-2026-mid2-1a",
+          text: "Consider the following graph.\nRun **DFS** on the given graph. The main loop takes vertices in alphabetical order, and the clock starts at **1**. Record the discovery time $d[v]$ and finishing time $f[v]$ of every vertex, and draw the resulting DFS forest.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-2 1(a)",
+          images: [
+            {
+              src: "/images/algo-2026-mid2-q1-dfs-graph.png",
+              alt: "Directed graph with vertices A through H for DFS",
+            },
+          ],
+        },
+        {
+          id: "algo-2026-mid2-1b",
+          text: "Classify every edge in the graph from Mid-2 Q1(a) as a **tree, back, forward or cross edge**. Find the **strongly connected components** of the graph.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 3,
+          originalRef: "Mid-2 1(b)",
+          images: [
+            {
+              src: "/images/algo-2026-mid2-q1-dfs-graph.png",
+              alt: "Directed graph with vertices A through H for DFS edge classification and SCC",
+            },
+          ],
+        },
+        {
+          id: "algo-2026-mid2-1c",
+          text: "Explain why an undirected graph cannot have **forward** and **cross** edges.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-2 1(c)",
+        },
+        {
+          id: "algo-2026-mid2-2a",
+          text: "In the following weighted undirected graph find the **Minimum Spanning Tree** using **Prim's Minimum Spanning Tree Algorithm**. Show all the steps.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 4,
+          originalRef: "Mid-2 2(a)",
+          images: [
+            {
+              src: "/images/algo-2024-q5b-mst-graph.png",
+              alt: "Weighted undirected graph with vertices 0 through 8 for Prim's MST",
+            },
+          ],
+        },
         {
           id: "algo-2024-1a",
           text: "What are the properties of a graph to have a **Topological Order**?",
@@ -444,6 +567,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 3,
           originalRef: "5(c)",
+        },
+        {
+          id: "algo-2026-mid2-2b",
+          text: "Suppose $T$ is the shortest path from $s$ to $t$ in a graph using Dijkstra's Algorithm. After adding additional cost $c > 0$ to every edge of the graph, do you think $T$ is still a shortest path in the modified graph? Justify your answer.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-2 2(b)",
         },
         {
           id: "algo-2023-7a",
@@ -559,6 +691,15 @@ export const algorithmsCourse: Course = {
           exam: "Final",
           marks: 8,
           originalRef: "2(a)",
+        },
+        {
+          id: "algo-2026-mid2-2c",
+          text: "Define the terms: **Flow**, **Cut**. Suppose, in a flow network maximum flow has already been calculated. Give an idea to find the Minimum cut from that result.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "Mid-2 2(c)",
         },
         {
           id: "algo-2023-5a",

@@ -15,6 +15,39 @@ export const tocCourse: Course = {
       description: "Conversions between RE, ε-NFA, NFA, and DFA; state minimization; transition tables; and real-world FA design.",
       questions: [
         {
+          id: "toc-2026-mid-1b",
+          text: "Draw Deterministic Finite Automata to accept the following sets of strings over the alphabet $\\{0, 1\\}$:\n\n*All strings that don't contain the substring `110`.*",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 2,
+          originalRef: "1(b)",
+        },
+        {
+          id: "toc-2026-mid-1c",
+          text: "Consider the following Deterministic Finite Automata. Determine its accepted string condition.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 1.5,
+          originalRef: "1(c)",
+          images: [
+            {
+              src: "/images/toc-2026-mid-q1c-dfa.png",
+              alt: "Grid-shaped DFA with transitions labeled 0 and 1",
+            },
+          ],
+        },
+        {
+          id: "toc-2026-mid-1d",
+          text: "Consider the following $\\varepsilon$-NFA:\n\n| | $\\varepsilon$ | a | b | c |\n| :--- | :---: | :---: | :---: | :---: |\n| $\\to p$ | $\\{q, r\\}$ | $\\emptyset$ | $\\{q\\}$ | $\\{r\\}$ |\n| $q$ | $\\emptyset$ | $\\{p\\}$ | $\\{r\\}$ | $\\{p, q\\}$ |\n| $*r$ | $\\emptyset$ | $\\{r\\}$ | $\\{r\\}$ | $\\emptyset$ |\n\ni. Compute the $\\varepsilon$-closure of each state.\nii. Give all the strings of length three or less accepted by the automaton.\niii. Convert the automaton to a DFA.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: "1+1+3",
+          originalRef: "1(d)",
+        },
+        {
           id: "toc-2023-1a",
           text: "For each of the following language construct a Deterministic Finite Automaton (DFA). The alphabet $\\Sigma$ is defined as a set of two symbols $\\{a, b\\}$.\n\n(i) $\\{ w \\mid w \\text{ has at least two } a\\text{'s and one } b \\}$\n(ii) $\\{ w \\mid w \\text{ has exactly one } b \\}$",
           year: 2023,
@@ -148,6 +181,15 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 3,
           originalRef: "2(b)",
+        },
+        {
+          id: "toc-2026-mid-1a",
+          text: "What do you mean by language of a DFA?",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 1.5,
+          originalRef: "1(a)",
         },
         {
           id: "toc-2023-2d",
@@ -343,6 +385,15 @@ export const tocCourse: Course = {
       title: "Pumping Lemma & Closure Properties",
       description: "Proving non-regularity, non-context-freeness, and closure properties of regular languages.",
       questions: [
+        {
+          id: "toc-2026-mid-2a",
+          text: "State the pumping lemma theorem. Determine whether $L = \\{ 0^n 1 0^n \\mid n \\ge 1 \\}$ is regular or not by using pumping lemma.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          marks: 3,
+          originalRef: "2(a)",
+        },
         {
           id: "toc-2023-3c",
           text: "State the pumping lemma theorem for regular expression. Let $L = \\{ 0^n 1^{2n} \\mid n > 1 \\}$. Show that $L$ is not regular.",
