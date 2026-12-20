@@ -1,0 +1,94 @@
+import type { Question } from "@/lib/types";
+import SafeLatex from "./SafeLatex";
+import { Calendar, Award } from "lucide-react";
+
+function formatMarks(marks: number | string): string {
+  if (typeof marks === "number") {
+    return `${marks} ${marks === 1 ? "mark" : "marks"}`;
+  }
+  return `${marks} marks`;
+}
+
+export default function QuestionCard({
+  question,
+  index,
+}: {
+  question: Question;
+  index: number;
+}) {
+  const isMidterm = question.exam === "Midterm";
+
+  return (
+    <article className="rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-muted px-2 text-xs font-bold text-foreground">
+            {index + 1}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-tag-teal-bg px-2.5 py-0.5 text-xs font-semibold text-tag-teal-text">
+            <Calendar className="h-3 w-3" />
+            {question.year}
+          </span>
+          <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+              isMidterm
+                ? "bg-tag-amber-bg text-tag-amber-text"
+                : "bg-tag-blue-bg text-tag-blue-text"
+            }`}
+          >
+            {question.exam}
+          </span>
+          <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+            {question.batch}
+          </span>
+          {question.originalRef && (
+            <span className="text-xs font-medium text-muted-foreground">
+              · Q{question.originalRef}
+            </span>
+          )}
+        </div>
+
+        {question.marks !== undefined && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-tag-violet-bg px-2.5 py-0.5 text-xs font-semibold text-tag-violet-text">
+            <Award className="h-3 w-3" />
+            {formatMarks(question.marks)}
+          </span>
+        )}
+      </div>
+
+      <div className="text-[0.96rem] leading-relaxed text-foreground">
+        <SafeLatex>{question.text}</SafeLatex>
+      </div>
+
+      {question.code && (
+        <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-muted p-4 font-mono text-[0.84rem] leading-relaxed text-foreground">
+          <code>{question.code}</code>
+        </pre>
+      )}
+
+      {question.images && question.images.length > 0 && (
+        <div className="mt-4 space-y-3">
+          {question.images.map((img, i) => (
+            <figure
+              key={`${question.id}-img-${i}`}
+              className="overflow-hidden rounded-xl border border-border bg-white p-3"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                className="mx-auto max-h-[420px] w-auto max-w-full rounded object-contain"
+              />
+              {img.caption && (
+                <figcaption className="mt-2 text-center text-xs text-zinc-600">
+                  {img.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
