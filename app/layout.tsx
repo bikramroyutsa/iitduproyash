@@ -37,8 +37,8 @@ const tinos = Tinos({
 
 export const metadata: Metadata = {
   title: {
-    default: "IIT Proyash — BSSE Question Bank",
-    template: "%s | IIT Proyash",
+    default: "IITDU Proyash — BSSE Question Bank",
+    template: "%s | IITDU Proyash",
   },
   description:
     "Previous year semester final and midterm questions for BSSE students at the Institute of Information Technology (IIT), University of Dhaka.",
@@ -75,7 +75,7 @@ export default function RootLayout({
             {children}
           </main>
           <footer className="print:hidden border-t border-border py-6 text-center text-xs text-muted-foreground">
-            IIT Proyash · Previous Year Questions for BSSE, Institute of Information Technology, DU
+            IITDU Proyash · Previous Year Questions for BSSE, Institute of Information Technology, DU
           </footer>
         </Providers>
       </body>

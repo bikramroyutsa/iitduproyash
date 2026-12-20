@@ -1,4 +1,4 @@
-# IIT Proyash — BSSE Question Bank
+# IITDU Proyash — BSSE Question Bank
 
 Static previous-year question bank for **BSSE students at the Institute of Information Technology (IIT), University of Dhaka**, styled after Proyash.
 

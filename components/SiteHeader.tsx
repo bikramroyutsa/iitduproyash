@@ -14,7 +14,7 @@ export default function SiteHeader() {
           />
           <div className="leading-tight">
             <div className="font-bold tracking-tight text-foreground group-hover:text-accent">
-              IIT Proyash
+              IITDU Proyash
             </div>
             <div className="text-[11px] font-medium text-muted-foreground">
               IIT, University of Dhaka · BSSE
