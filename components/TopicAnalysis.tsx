@@ -119,11 +119,13 @@ export default function TopicAnalysis({
                   <span className="shrink-0 font-mono text-[11px] font-semibold text-muted-foreground">
                     {metric === "count" ? (
                       <>
-                        <span className="text-foreground">{item.count}</span> Qs · {item.marks}m
+                        <span className="text-foreground">{item.count}</span>{" "}
+                        {item.count === 1 ? "Q" : "Qs"} · {item.marks}m
                       </>
                     ) : (
                       <>
-                        <span className="text-foreground">{item.marks}</span> marks · {item.count} Qs
+                        <span className="text-foreground">{item.marks}</span> marks ·{" "}
+                        {item.count} {item.count === 1 ? "Q" : "Qs"}
                       </>
                     )}
                   </span>
@@ -131,9 +133,7 @@ export default function TopicAnalysis({
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      metric === "count"
-                        ? "bg-accent"
-                        : "bg-tag-violet-text/80 dark:bg-tag-violet-text"
+                      metric === "count" ? "bg-accent" : "bg-warning"
                     }`}
                     style={{ width: `${pct}%` }}
                   />
