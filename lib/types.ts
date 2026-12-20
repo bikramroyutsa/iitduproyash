@@ -40,6 +40,8 @@ export interface Course {
   shortTitle: string;
   description: string;
   semesterNumber: number;
+  /** Optional status tag shown on the course card and header (e.g. "Not in current syllabus") */
+  badge?: string;
   topics: TopicGroup[];
 }
 

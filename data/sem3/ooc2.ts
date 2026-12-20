@@ -8,6 +8,7 @@ export const ooc2Course: Course = {
   description:
     "OOP fundamentals, reflection, generics, custom exceptions, Java I/O, collections, serialization, concurrency, and OOD refactoring (14 Batch syllabus).",
   semesterNumber: 3,
+  badge: "Not in current syllabus",
   topics: [
     {
       id: "oop-concepts-and-reflection",

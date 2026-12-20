@@ -99,9 +99,16 @@ export default async function SemesterPage({
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-accent group-hover:bg-accent group-hover:text-accent-foreground">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-lg bg-muted px-2.5 py-1 font-mono text-xs font-semibold text-foreground">
-                    {course.code}
-                  </span>
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    {course.badge && (
+                      <span className="rounded-full bg-tag-amber-bg px-2.5 py-0.5 text-xs font-semibold text-tag-amber-text">
+                        {course.badge}
+                      </span>
+                    )}
+                    <span className="rounded-lg bg-muted px-2.5 py-1 font-mono text-xs font-semibold text-foreground">
+                      {course.code}
+                    </span>
+                  </div>
                 </div>
 
                 <h2 className="mt-4 text-xl font-bold tracking-tight text-foreground group-hover:text-accent">

@@ -77,6 +77,11 @@ export default async function CoursePage({
               {years.join(" & ")}
             </span>
           )}
+          {course.badge && (
+            <span className="rounded-full bg-tag-amber-bg px-2.5 py-0.5 text-xs font-semibold text-tag-amber-text">
+              {course.badge}
+            </span>
+          )}
         </div>
 
         <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
