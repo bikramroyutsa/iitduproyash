@@ -29,6 +29,9 @@ export default function QuestionCard({
             <Calendar className="h-3 w-3" />
             {question.year}
           </span>
+          <span className="inline-flex items-center rounded-full bg-landing-lime px-2.5 py-0.5 text-xs font-bold text-landing-lime-foreground">
+            {question.batch}
+          </span>
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
               isMidterm
@@ -37,9 +40,6 @@ export default function QuestionCard({
             }`}
           >
             {question.exam}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-            {question.batch}
           </span>
           {question.originalRef && (
             <span className="text-xs font-medium text-muted-foreground">
