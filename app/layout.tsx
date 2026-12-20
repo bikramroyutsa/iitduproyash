@@ -4,6 +4,7 @@ import "./globals.css";
 import "katex/dist/katex.min.css";
 import { Providers } from "@/components/Providers";
 import SiteHeader from "@/components/SiteHeader";
+import { withBasePath } from "@/lib/asset";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,8 +44,8 @@ export const metadata: Metadata = {
   description:
     "Previous year semester final and midterm questions for BSSE students at the Institute of Information Technology (IIT), University of Dhaka.",
   icons: {
-    icon: [{ url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: withBasePath("/favicon-32x32.png"), sizes: "32x32", type: "image/png" }],
+    apple: [{ url: withBasePath("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
   },
 };
 

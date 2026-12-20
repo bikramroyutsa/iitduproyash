@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import { withBasePath } from "@/lib/asset";
 
 export default function SiteHeader() {
   return (
@@ -8,7 +9,7 @@ export default function SiteHeader() {
         <Link href="/" className="group flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/proyash-logo.jpeg"
+            src={withBasePath("/proyash-logo.jpeg")}
             alt="Proyash"
             className="h-9 w-9 rounded-xl object-cover shadow-xs"
           />

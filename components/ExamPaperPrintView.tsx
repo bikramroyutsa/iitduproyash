@@ -1,5 +1,6 @@
 import type { Course, TopicGroup } from "@/lib/types";
 import SafeLatex from "./SafeLatex";
+import { withBasePath } from "@/lib/asset";
 
 export default function ExamPaperPrintView({
   course,
@@ -90,7 +91,7 @@ export default function ExamPaperPrintView({
                           <figure key={`${q.id}-print-img-${i}`} className="text-center">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                              src={img.src}
+                              src={withBasePath(img.src)}
                               alt={img.alt}
                               className="mx-auto max-h-[165px] w-auto max-w-[82%] object-contain"
                             />

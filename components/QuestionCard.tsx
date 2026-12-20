@@ -3,6 +3,7 @@
 import type { Question } from "@/lib/types";
 import SafeLatex from "./SafeLatex";
 import { Calendar, Award, Check } from "lucide-react";
+import { withBasePath } from "@/lib/asset";
 
 function formatMarks(marks: number | string): string {
   if (typeof marks === "number") {
@@ -114,7 +115,7 @@ export default function QuestionCard({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={img.src}
+                src={withBasePath(img.src)}
                 alt={img.alt}
                 loading="lazy"
                 className="mx-auto max-h-[420px] w-auto max-w-full rounded object-contain"
