@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import type { TopicGroup } from "@/lib/types";
 import { usePracticed } from "@/lib/usePracticed";
@@ -8,7 +8,34 @@ import QuestionCard from "./QuestionCard";
 
 export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [selectedBatch, setSelectedBatch] = useState<string>("all");
   const { practiced, togglePracticed } = usePracticed();
+
+  // Derive available batches + counts from the course's questions
+  const batchOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    let total = 0;
+    for (const topic of topics) {
+      for (const q of topic.questions) {
+        total++;
+        counts.set(q.batch, (counts.get(q.batch) ?? 0) + 1);
+      }
+    }
+    const sorted = Array.from(counts.entries()).sort((a, b) =>
+      a[0].localeCompare(b[0], undefined, { numeric: true })
+    );
+    return { total, batches: sorted };
+  }, [topics]);
+
+  const filteredTopics = useMemo(() => {
+    if (selectedBatch === "all") return topics;
+    return topics
+      .map((topic) => ({
+        ...topic,
+        questions: topic.questions.filter((q) => q.batch === selectedBatch),
+      }))
+      .filter((topic) => topic.questions.length > 0);
+  }, [topics, selectedBatch]);
 
   const toggleTopic = (id: string) => {
     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -20,30 +47,72 @@ export default function CourseTopics({ topics }: { topics: TopicGroup[] }) {
 
   return (
     <div className="space-y-8">
-      {/* Topic jump links */}
-      <div className="flex flex-wrap gap-2">
-        {topics.map((topic) => {
-          const doneCount = topic.questions.filter((q) => practiced.has(q.id)).length;
-          return (
-            <a
-              key={topic.id}
-              href={`#${topic.id}`}
-              onClick={() => expandAndJump(topic.id)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground hover:border-accent/50 hover:text-accent"
+      {/* Controls: Batch quick filter + Topic jump links */}
+      <div className="space-y-4">
+        {batchOptions.batches.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold text-muted-foreground">
+              Batch:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedBatch("all")}
+              aria-pressed={selectedBatch === "all"}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold cursor-pointer ${
+                selectedBatch === "all"
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border bg-card text-foreground hover:border-accent/50 hover:text-accent"
+              }`}
             >
-              <span>{topic.title}</span>
-              <span className="text-muted-foreground">
-                ({doneCount > 0 ? `${doneCount}/` : ""}
-                {topic.questions.length})
-              </span>
-            </a>
-          );
-        })}
+              <span>All</span>
+              <span className="opacity-75">({batchOptions.total})</span>
+            </button>
+            {batchOptions.batches.map(([batch, count]) => {
+              const active = selectedBatch === batch;
+              return (
+                <button
+                  key={batch}
+                  type="button"
+                  onClick={() => setSelectedBatch(batch)}
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold cursor-pointer ${
+                    active
+                      ? "border-accent bg-accent text-accent-foreground"
+                      : "border-border bg-card text-foreground hover:border-accent/50 hover:text-accent"
+                  }`}
+                >
+                  <span>{batch}</span>
+                  <span className="opacity-75">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2">
+          {filteredTopics.map((topic) => {
+            const doneCount = topic.questions.filter((q) => practiced.has(q.id)).length;
+            return (
+              <a
+                key={topic.id}
+                href={`#${topic.id}`}
+                onClick={() => expandAndJump(topic.id)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground hover:border-accent/50 hover:text-accent"
+              >
+                <span>{topic.title}</span>
+                <span className="text-muted-foreground">
+                  ({doneCount > 0 ? `${doneCount}/` : ""}
+                  {topic.questions.length})
+                </span>
+              </a>
+            );
+          })}
+        </div>
       </div>
 
       {/* Collapsible topic sections */}
       <div className="space-y-8">
-        {topics.map((topic) => {
+        {filteredTopics.map((topic) => {
           const isCollapsed = Boolean(collapsed[topic.id]);
           const doneCount = topic.questions.filter((q) => practiced.has(q.id)).length;
           const totalCount = topic.questions.length;
