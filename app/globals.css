@@ -163,7 +163,6 @@
 
   --font-sans: var(--font-geist-sans), var(--font-bengali-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: "Times New Roman", var(--font-tinos), Times, Georgia, serif;
   --font-display-bengali: var(--font-bengali-display);
   --font-body-bengali: var(--font-bengali-body);
 }

@@ -94,7 +94,7 @@ export default function QuestionCard({
         </div>
       </div>
 
-      <div className={`font-serif text-[1.05rem] leading-relaxed text-foreground ${fadedCls}`}>
+      <div className={`text-[0.96rem] leading-relaxed text-foreground ${fadedCls}`}>
         <SafeLatex>{question.text}</SafeLatex>
       </div>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Geist, Geist_Mono, Hind_Siliguri, Tinos } from "next/font/google";
+import { Baloo_Da_2, Geist, Geist_Mono, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import { Providers } from "@/components/Providers";
@@ -27,13 +27,6 @@ const balooDa2 = Baloo_Da_2({
   variable: "--font-bengali-display",
   subsets: ["bengali", "latin"],
   preload: false,
-});
-
-const tinos = Tinos({
-  variable: "--font-tinos",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -66,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${hindSiliguri.variable} ${balooDa2.variable} ${tinos.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${hindSiliguri.variable} ${balooDa2.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground selection:bg-accent/30">
