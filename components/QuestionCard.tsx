@@ -1,6 +1,6 @@
 "use client";
 
-import type { Question } from "@/lib/types";
+import type { MergedQuestion } from "@/lib/dedupe";
 import SafeLatex from "./SafeLatex";
 import { Calendar, Award, Check } from "lucide-react";
 import { withBasePath } from "@/lib/asset";
@@ -18,15 +18,24 @@ export default function QuestionCard({
   practiced = false,
   onTogglePracticed,
 }: {
-  question: Question;
+  question: MergedQuestion;
   index: number;
   practiced?: boolean;
   onTogglePracticed?: (id: string) => void;
 }) {
-  const isMidterm = question.exam === "Midterm";
   const fadedCls = practiced
     ? "opacity-50 grayscale transition-opacity duration-200 group-hover:opacity-75 print:opacity-100 print:grayscale-0"
     : "";
+  const isRepeated = question.occurrences.length > 1;
+  // Show a single marks badge when all occurrences share the same mark value
+  const uniqueMarks = Array.from(
+    new Set(
+      question.occurrences
+        .filter((o) => o.marks !== undefined)
+        .map((o) => String(o.marks))
+    )
+  );
+  const sharedMarks = uniqueMarks.length === 1 ? question.occurrences.find((o) => o.marks !== undefined)?.marks : undefined;
 
   return (
     <article
@@ -36,41 +45,63 @@ export default function QuestionCard({
           : "group border-border bg-card shadow-xs"
       }`}
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div className={`flex flex-wrap items-center gap-2 ${fadedCls}`}>
           <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-muted px-2 text-xs font-bold text-foreground">
             {index + 1}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-tag-teal-bg px-2.5 py-0.5 text-xs font-semibold text-tag-teal-text">
-            <Calendar className="h-3 w-3" />
-            {question.year}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-landing-lime px-2.5 py-0.5 text-xs font-bold text-landing-lime-foreground">
-            {question.batch}
-          </span>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              isMidterm
-                ? "bg-tag-amber-bg text-tag-amber-text"
-                : "bg-tag-blue-bg text-tag-blue-text"
-            }`}
-          >
-            {question.exam}
-          </span>
-          {question.originalRef && (
-            <span className="text-xs font-medium text-muted-foreground">
-              · Q{question.originalRef}
+
+          {question.occurrences.map((occ) => {
+            const isMidterm = occ.exam === "Midterm";
+            return (
+              <span
+                key={occ.id}
+                className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 p-0.5 pr-2 text-xs"
+              >
+                <span className="inline-flex items-center gap-1 rounded-full bg-tag-teal-bg px-2 py-0.5 font-semibold text-tag-teal-text">
+                  <Calendar className="h-3 w-3" />
+                  {occ.year}
+                </span>
+                <span className="inline-flex items-center rounded-full bg-landing-lime px-2 py-0.5 font-bold text-landing-lime-foreground">
+                  {occ.batch}
+                </span>
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 font-semibold ${
+                    isMidterm
+                      ? "bg-tag-amber-bg text-tag-amber-text"
+                      : "bg-tag-blue-bg text-tag-blue-text"
+                  }`}
+                >
+                  {occ.exam}
+                </span>
+                {occ.originalRef && (
+                  <span className="font-medium text-muted-foreground">
+                    Q{occ.originalRef}
+                  </span>
+                )}
+                {sharedMarks === undefined && occ.marks !== undefined && (
+                  <span className="font-semibold text-tag-violet-text">
+                    · {formatMarks(occ.marks)}
+                  </span>
+                )}
+              </span>
+            );
+          })}
+
+          {isRepeated && (
+            <span className="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-accent">
+              ×{question.occurrences.length}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          {question.marks !== undefined && (
+        <div className="flex shrink-0 items-center gap-2">
+          {sharedMarks !== undefined && (
             <span
               className={`inline-flex items-center gap-1 rounded-full bg-tag-violet-bg px-2.5 py-0.5 text-xs font-semibold text-tag-violet-text ${fadedCls}`}
             >
               <Award className="h-3 w-3" />
-              {formatMarks(question.marks)}
+              {formatMarks(sharedMarks)}
             </span>
           )}
 

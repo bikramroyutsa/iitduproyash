@@ -1,4 +1,5 @@
 import type { Course, TopicGroup } from "@/lib/types";
+import { mergeDuplicateQuestions } from "@/lib/dedupe";
 import SafeLatex from "./SafeLatex";
 import { withBasePath } from "@/lib/asset";
 
@@ -13,7 +14,14 @@ export default function ExamPaperPrintView({
   semesterTitle: string;
   selectedBatch: string;
 }) {
-  const totalQuestions = topics.reduce((sum, t) => sum + t.questions.length, 0);
+  const mergedTopics = topics.map((t) => ({
+    ...t,
+    mergedQuestions: mergeDuplicateQuestions(t.questions),
+  }));
+  const totalUnique = mergedTopics.reduce(
+    (sum, t) => sum + t.mergedQuestions.length,
+    0
+  );
   const batches = Array.from(
     new Set(topics.flatMap((t) => t.questions.map((q) => q.batch)))
   ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -41,7 +49,7 @@ export default function ExamPaperPrintView({
               : `${selectedBatch} Question Set`}
           </span>
           <span>·</span>
-          <span>Total Questions: {totalQuestions}</span>
+          <span>Total Unique Questions: {totalUnique}</span>
         </div>
 
         {/* Classic double rule like IIT DU exam papers */}
@@ -55,64 +63,85 @@ export default function ExamPaperPrintView({
 
       {/* Topics & Questions in compact exam format */}
       <div className="space-y-4">
-        {topics.map((topic, tIdx) => (
+        {mergedTopics.map((topic, tIdx) => (
           <section key={topic.id} className="exam-topic">
             <h2 className="exam-topic-title mb-2 border-b border-zinc-800 pb-0.5 text-[10.5pt] font-bold text-black">
               {tIdx + 1}. {topic.title}
               <span className="ml-2 text-[8pt] font-normal text-zinc-600">
-                ({topic.questions.length} {topic.questions.length === 1 ? "question" : "questions"})
+                ({topic.mergedQuestions.length}{" "}
+                {topic.mergedQuestions.length === 1 ? "question" : "questions"})
               </span>
             </h2>
 
             <ol className="space-y-2.5">
-              {topic.questions.map((q, qIdx) => (
-                <li
-                  key={q.id}
-                  className="exam-question flex items-start gap-2.5 border-b border-dotted border-zinc-300 pb-2 text-[9.5pt] leading-[1.4] text-black last:border-b-0"
-                >
-                  <span className="w-5 shrink-0 font-bold tabular-nums">
-                    {qIdx + 1}.
-                  </span>
+              {topic.mergedQuestions.map((q, qIdx) => {
+                const uniqueMarks = Array.from(
+                  new Set(
+                    q.occurrences
+                      .filter((o) => o.marks !== undefined)
+                      .map((o) => String(o.marks))
+                  )
+                );
+                const marksLabel =
+                  uniqueMarks.length > 0 ? `[${uniqueMarks.join(" / ")}]` : null;
 
-                  <div className="min-w-0 flex-1">
-                    <div className="exam-q-text">
-                      <SafeLatex>{q.text}</SafeLatex>
-                    </div>
-
-                    {q.code && (
-                      <pre className="mt-1.5 overflow-hidden rounded border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 font-mono text-[8pt] leading-[1.35] text-black whitespace-pre-wrap">
-                        <code>{q.code}</code>
-                      </pre>
-                    )}
-
-                    {q.images && q.images.length > 0 && (
-                      <div className="mt-1.5 space-y-1.5">
-                        {q.images.map((img, i) => (
-                          <figure key={`${q.id}-print-img-${i}`} className="text-center">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={withBasePath(img.src)}
-                              alt={img.alt}
-                              className="mx-auto max-h-[165px] w-auto max-w-[82%] object-contain"
-                            />
-                          </figure>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="mt-1 text-[7.5pt] italic text-zinc-600">
-                      [{q.year} · {q.batch} · {q.exam}
-                      {q.originalRef ? ` · Q${q.originalRef}` : ""}]
-                    </div>
-                  </div>
-
-                  {q.marks !== undefined && (
-                    <span className="w-12 shrink-0 text-right text-[9pt] font-bold tabular-nums text-black">
-                      [{q.marks}]
+                return (
+                  <li
+                    key={q.id}
+                    className="exam-question flex items-start gap-2.5 border-b border-dotted border-zinc-300 pb-2 text-[9.5pt] leading-[1.4] text-black last:border-b-0"
+                  >
+                    <span className="w-5 shrink-0 font-bold tabular-nums">
+                      {qIdx + 1}.
                     </span>
-                  )}
-                </li>
-              ))}
+
+                    <div className="min-w-0 flex-1">
+                      <div className="exam-q-text">
+                        <SafeLatex>{q.text}</SafeLatex>
+                      </div>
+
+                      {q.code && (
+                        <pre className="mt-1.5 overflow-hidden rounded border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 font-mono text-[8pt] leading-[1.35] text-black whitespace-pre-wrap">
+                          <code>{q.code}</code>
+                        </pre>
+                      )}
+
+                      {q.images && q.images.length > 0 && (
+                        <div className="mt-1.5 space-y-1.5">
+                          {q.images.map((img, i) => (
+                            <figure key={`${q.id}-print-img-${i}`} className="text-center">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={withBasePath(img.src)}
+                                alt={img.alt}
+                                className="mx-auto max-h-[165px] w-auto max-w-[82%] object-contain"
+                              />
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="mt-1 text-[7.5pt] italic text-zinc-600">
+                        [
+                        {q.occurrences
+                          .map(
+                            (o) =>
+                              `${o.year} · ${o.batch} · ${o.exam}${
+                                o.originalRef ? ` · Q${o.originalRef}` : ""
+                              }`
+                          )
+                          .join("  |  ")}
+                        ]
+                      </div>
+                    </div>
+
+                    {marksLabel && (
+                      <span className="w-16 shrink-0 text-right text-[9pt] font-bold tabular-nums text-black">
+                        {marksLabel}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </section>
         ))}
