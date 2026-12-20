@@ -1,30 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Geist, Geist_Mono, Hind_Siliguri } from "next/font/google";
+import { Geist_Mono, Tinos } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import { Providers } from "@/components/Providers";
 import SiteHeader from "@/components/SiteHeader";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const tinos = Tinos({
+  variable: "--font-tinos",
   subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  preload: false,
-});
-
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-bengali-body",
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const balooDa2 = Baloo_Da_2({
-  variable: "--font-bengali-display",
-  subsets: ["bengali", "latin"],
   preload: false,
 });
 
@@ -58,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${hindSiliguri.variable} ${balooDa2.variable} antialiased`}
+      className={`${tinos.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground selection:bg-accent/30">
