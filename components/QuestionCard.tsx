@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import type { MergedQuestion } from "@/lib/dedupe";
 import SafeLatex from "./SafeLatex";
-import { Calendar, Award, Check } from "lucide-react";
+import { Calendar, Award, Check, ChevronDown } from "lucide-react";
 import { withBasePath } from "@/lib/asset";
 
 function formatMarks(marks: number | string): string {
@@ -17,12 +18,15 @@ export default function QuestionCard({
   index,
   practiced = false,
   onTogglePracticed,
+  sampleAnswer,
 }: {
   question: MergedQuestion;
   index: number;
   practiced?: boolean;
   onTogglePracticed?: (id: string) => void;
+  sampleAnswer?: string;
 }) {
+  const [showAnswer, setShowAnswer] = useState(false);
   const fadedCls = practiced
     ? "opacity-50 grayscale transition-opacity duration-200 group-hover:opacity-75 print:opacity-100 print:grayscale-0"
     : "";
@@ -158,6 +162,37 @@ export default function QuestionCard({
               )}
             </figure>
           ))}
+        </div>
+      )}
+
+      {sampleAnswer && (
+        <div className="mt-4 print:hidden">
+          <button
+            type="button"
+            onClick={() => setShowAnswer((v) => !v)}
+            aria-expanded={showAnswer}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+              showAnswer
+                ? "border-accent/50 bg-accent/10 text-accent"
+                : "border-border bg-muted/50 text-foreground hover:border-accent/50 hover:text-accent"
+            }`}
+          >
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                showAnswer ? "rotate-0" : "-rotate-90"
+              }`}
+            />
+            <span>{showAnswer ? "Hide Sample Answer" : "Sample Answer"}</span>
+          </button>
+
+          {showAnswer && (
+            <div className="mt-3 rounded-xl border border-border bg-muted/45 p-4 text-[0.92rem] leading-relaxed text-foreground">
+              <div className="mb-2 flex items-center gap-2 border-b border-border/70 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <span className="text-accent">Sample Answer</span>
+              </div>
+              <SafeLatex>{sampleAnswer}</SafeLatex>
+            </div>
+          )}
         </div>
       )}
     </article>

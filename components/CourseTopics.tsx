@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import type { Course, TopicGroup } from "@/lib/types";
 import { mergeDuplicateQuestions } from "@/lib/dedupe";
+import { findSolution } from "@/data/sem3/solutions";
 import { usePracticed } from "@/lib/usePracticed";
 import QuestionCard from "./QuestionCard";
 import TopicAnalysis from "./TopicAnalysis";
@@ -203,6 +204,9 @@ export default function CourseTopics({
                         index={idx}
                         practiced={practiced.has(question.id)}
                         onTogglePracticed={togglePracticed}
+                        sampleAnswer={findSolution(
+                          question.occurrences.map((o) => o.id)
+                        )}
                       />
                     ))}
                   </div>
