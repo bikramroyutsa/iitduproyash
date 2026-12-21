@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check, AlertTriangle } from "lucide-react";
 import type { Course, TopicGroup } from "@/lib/types";
 import { mergeDuplicateQuestions } from "@/lib/dedupe";
 import { findSolution } from "@/data/sem3/solutions";
@@ -77,9 +77,29 @@ export default function CourseTopics({
     setCollapsed((prev) => (prev[id] ? { ...prev, [id]: false } : prev));
   };
 
+  const hasSolutions = useMemo(
+    () =>
+      topics.some((topic) =>
+        topic.questions.some((q) => Boolean(findSolution([q.id])))
+      ),
+    [topics]
+  );
+
   return (
     <>
       <div className="space-y-8 print:hidden">
+        {hasSolutions && (
+          <div
+            role="note"
+            className="flex items-start gap-2.5 rounded-2xl border border-tag-amber-text/20 bg-tag-amber-bg px-4 py-3 text-xs leading-relaxed text-tag-amber-text sm:text-sm"
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>
+              <strong>Heads up:</strong> Sample answers are AI-generated and may contain mistakes. Always double-check them against your class notes, slides, and textbook.
+            </p>
+          </div>
+        )}
+
         {/* Controls: Batch quick filter + Topic jump links */}
         <div className="space-y-4">
           {batchOptions.batches.length > 1 && (
