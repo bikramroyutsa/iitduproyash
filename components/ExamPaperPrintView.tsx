@@ -28,6 +28,20 @@ export default function ExamPaperPrintView({
 
   return (
     <div className="exam-print hidden print:block">
+      <table className="exam-layout-table w-full border-collapse">
+        <thead>
+          <tr>
+            <td className="exam-spacer-top" />
+          </tr>
+        </thead>
+        <tfoot>
+          <tr>
+            <td className="exam-spacer-bottom" />
+          </tr>
+        </tfoot>
+        <tbody>
+          <tr>
+            <td className="exam-layout-body">
       {/* Authentic IIT, DU style exam paper header */}
       <header className="mb-4 text-center">
         <div className="text-[11pt] font-semibold leading-tight text-black">
@@ -146,6 +160,10 @@ export default function ExamPaperPrintView({
           </section>
         ))}
       </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   );
 }

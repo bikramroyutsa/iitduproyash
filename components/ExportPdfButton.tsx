@@ -6,6 +6,22 @@ export const EXPAND_FOR_PRINT_EVENT = "iitduproyash:expand-for-print";
 
 export default function ExportPdfButton() {
   const handleExport = () => {
+    const html = document.documentElement;
+    const wasDark = html.classList.contains("dark");
+
+    // Temporarily force light mode so Chrome's PDF canvas/margins are pure white
+    if (wasDark) {
+      html.classList.remove("dark");
+    }
+
+    const restoreTheme = () => {
+      if (wasDark) {
+        html.classList.add("dark");
+      }
+      window.removeEventListener("afterprint", restoreTheme);
+    };
+    window.addEventListener("afterprint", restoreTheme);
+
     window.dispatchEvent(new Event(EXPAND_FOR_PRINT_EVENT));
     // Wait one animation frame + short tick so collapsed topics mount before print dialog
     requestAnimationFrame(() => {

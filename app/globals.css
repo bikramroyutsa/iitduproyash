@@ -243,21 +243,25 @@ body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm 15mm;
+    margin: 12mm 13mm;
+    background: #ffffff;
   }
 
+  :root,
   html,
   body,
   html.dark,
+  .dark,
   .dark body {
-    --background: #ffffff;
-    --foreground: #000000;
-    --muted: #f4f4f5;
-    --muted-foreground: #52525b;
-    --border: #d4d4d8;
-    --card: #ffffff;
-    --accent: #1a6541;
-    --accent-foreground: #ffffff;
+    color-scheme: light !important;
+    --background: #ffffff !important;
+    --foreground: #000000 !important;
+    --muted: #f4f4f5 !important;
+    --muted-foreground: #52525b !important;
+    --border: #d4d4d8 !important;
+    --card: #ffffff !important;
+    --accent: #1a6541 !important;
+    --accent-foreground: #ffffff !important;
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #000000 !important;
@@ -275,7 +279,33 @@ body {
 
   .exam-print {
     font-family: "Times New Roman", Times, Georgia, serif;
-    padding: 10mm 12mm !important;
+    padding: 0 12mm !important;
+    background: #ffffff !important;
+  }
+
+  .exam-print .exam-layout-table {
+    width: 100% !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+
+  .exam-print .exam-spacer-top {
+    height: 12mm !important;
+    border: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .exam-print .exam-spacer-bottom {
+    height: 10mm !important;
+    border: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .exam-print .exam-layout-body {
+    border: none !important;
+    padding: 0 !important;
     background: #ffffff !important;
   }
 
@@ -293,20 +323,20 @@ body {
     margin: 0.25rem 0 !important;
   }
 
-  .exam-print table {
+  .exam-print .exam-layout-body table {
     font-size: 8.5pt !important;
     margin: 0.3rem 0 !important;
   }
 
-  .exam-print th,
-  .exam-print td {
+  .exam-print .exam-layout-body table th,
+  .exam-print .exam-layout-body table td {
     border-color: #52525b !important;
     padding: 2px 7px !important;
     background: transparent !important;
     color: #000000 !important;
   }
 
-  .exam-print thead tr {
+  .exam-print .exam-layout-body table thead tr {
     background: #f4f4f5 !important;
   }
 
