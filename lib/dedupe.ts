@@ -40,9 +40,12 @@ function questionSignature(q: Question): string {
 
 export function mergeDuplicateQuestions(questions: Question[]): MergedQuestion[] {
   const groups = new Map<string, Question[]>();
+  const keyById = new Map<string, string>();
 
   for (const q of questions) {
-    const key = questionSignature(q);
+    const aliasKey = q.sameAs ? keyById.get(q.sameAs) : undefined;
+    const key = aliasKey ?? questionSignature(q);
+    keyById.set(q.id, key);
     const existing = groups.get(key);
     if (existing) {
       existing.push(q);

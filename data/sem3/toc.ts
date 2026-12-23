@@ -225,20 +225,6 @@ export const tocCourse: Course = {
       description: "State elimination technique, RE construction, English descriptions, laws, and applications.",
       questions: [
         {
-          id: "toc-2026-mid-1c-nfa-rl",
-          text: "Convert the following NFA to regular languages.",
-          year: 2026,
-          batch: "17 Batch",
-          exam: "Midterm",
-          originalRef: "(c)",
-          images: [
-            {
-              src: "/images/toc-2023-q2a-nfa.png",
-              alt: "5-state NFA (states 1 through 5) with transitions a, b, c, d, e, f, g",
-            },
-          ],
-        },
-        {
           id: "toc-2023-2a",
           text: "Consider the following NFA and find its regular expression using the state elimination technique.",
           year: 2023,
@@ -250,6 +236,21 @@ export const tocCourse: Course = {
             {
               src: "/images/toc-2023-q2a-nfa.png",
               alt: "5-state NFA (states 1 through 5) for state elimination",
+            },
+          ],
+        },
+        {
+          id: "toc-2026-mid-1c-nfa-rl",
+          text: "Convert the following NFA to regular languages.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          originalRef: "(c)",
+          sameAs: "toc-2023-2a",
+          images: [
+            {
+              src: "/images/toc-2023-q2a-nfa.png",
+              alt: "5-state NFA (states 1 through 5) with transitions a, b, c, d, e, f, g",
             },
           ],
         },
@@ -270,6 +271,7 @@ export const tocCourse: Course = {
           exam: "Final",
           marks: 5,
           originalRef: "2(a)",
+          sameAs: "toc-2024-3a",
         },
         {
           id: "toc-2023-7c",

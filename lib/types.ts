@@ -24,6 +24,8 @@ export interface Question {
   images?: QuestionImage[];
   /** Optional monospace code/pseudocode block */
   code?: string;
+  /** Optional ID of an earlier identical question to merge with (when wording/labels differ slightly) */
+  sameAs?: string;
 }
 
 export interface TopicGroup {
