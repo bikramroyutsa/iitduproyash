@@ -166,7 +166,7 @@ export default function QuestionCard({
       )}
 
       {sampleAnswer && (
-        <div className="mt-4 print:hidden">
+        <div className={`mt-4 print:hidden ${fadedCls}`}>
           <button
             type="button"
             onClick={() => setShowAnswer((v) => !v)}
