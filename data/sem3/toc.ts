@@ -66,6 +66,14 @@ export const tocCourse: Course = {
           originalRef: "1(b)",
         },
         {
+          id: "toc-2026-mid-1b-re-enfa",
+          text: "Convert the following regular expression to an NFA with $\\varepsilon$-transitions:\n\nI. $(0+1)^* + (11+00)^*$",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          originalRef: "(b)",
+        },
+        {
           id: "toc-2024-1a",
           text: "Convert the following regular expression $(L)$ to $\\varepsilon$-NFA and then convert the $\\varepsilon$-NFA to DFA.\n$$(0+1)^*11$$\nYou need to show all intermediate steps.",
           year: 2024,
@@ -216,6 +224,20 @@ export const tocCourse: Course = {
       title: "Regular Expressions & State Elimination",
       description: "State elimination technique, RE construction, English descriptions, laws, and applications.",
       questions: [
+        {
+          id: "toc-2026-mid-1c-nfa-rl",
+          text: "Convert the following NFA to regular languages.",
+          year: 2026,
+          batch: "17 Batch",
+          exam: "Midterm",
+          originalRef: "(c)",
+          images: [
+            {
+              src: "/images/toc-2023-q2a-nfa.png",
+              alt: "5-state NFA (states 1 through 5) with transitions a, b, c, d, e, f, g",
+            },
+          ],
+        },
         {
           id: "toc-2023-2a",
           text: "Consider the following NFA and find its regular expression using the state elimination technique.",

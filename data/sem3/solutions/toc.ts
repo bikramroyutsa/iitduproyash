@@ -248,6 +248,36 @@ $$L(M) = \\{ w \\in \\Sigma^* \\mid \\hat{\\delta}(q_0, w) \\in F \\}$$`,
   "toc-2024-3d": `The **language of an NFA** $N = (Q, \\Sigma, \\delta, q_0, F)$, written $L(N)$, is the set of all strings $w \\in \\Sigma^*$ for which **at least one** computation path starting at $q_0$ ends in an accepting state in $F$:
 $$L(N) = \\{ w \\in \\Sigma^* \\mid \\hat{\\delta}(q_0, w) \\cap F \\neq \\emptyset \\}$$`,
 
+  "toc-2026-mid-1b-re-enfa": `Use **Thompson's construction** to build $\\varepsilon$-NFAs for the two branches and join them with a union start/accept state:
+
+1. **Branch 1 — $(0+1)^*$:**
+   - Start $a_0 \\xrightarrow{\\varepsilon} a_1, a_4$ *(skip for $\\varepsilon$ or enter loop)*.
+   - Inside loop: $a_1 \\xrightarrow{\\varepsilon} a_2, a_3$; $a_2 \\xrightarrow{0} a_5$; $a_3 \\xrightarrow{1} a_6$; $a_5, a_6 \\xrightarrow{\\varepsilon} a_7$.
+   - Loop back $a_7 \\xrightarrow{\\varepsilon} a_1$ and exit $a_7 \\xrightarrow{\\varepsilon} a_4$.
+
+2. **Branch 2 — $(11+00)^*$:**
+   - Start $b_0 \\xrightarrow{\\varepsilon} b_1, b_6$.
+   - Top sub-branch ($11$): $b_1 \\xrightarrow{\\varepsilon} b_2 \\xrightarrow{1} b_3 \\xrightarrow{1} b_4 \\xrightarrow{\\varepsilon} b_5$.
+   - Bottom sub-branch ($00$): $b_1 \\xrightarrow{\\varepsilon} b_7 \\xrightarrow{0} b_8 \\xrightarrow{0} b_9 \\xrightarrow{\\varepsilon} b_5$.
+   - Loop back $b_5 \\xrightarrow{\\varepsilon} b_1$ and exit $b_5 \\xrightarrow{\\varepsilon} b_6$.
+
+3. **Union ($+$):**
+   - New start state $S \\xrightarrow{\\varepsilon} a_0$ and $S \\xrightarrow{\\varepsilon} b_0$.
+   - Both $a_4$ and $b_6$ have $\\varepsilon$-transitions to a single new accepting state $*F$.
+
+*(Note: Since $(11+00)^* \\subseteq (0+1)^*$, the language is equivalent to $(0+1)^*$, though in the exam you should still draw the full Thompson $\\varepsilon$-NFA above.)*`,
+
+  "toc-2026-mid-1c-nfa-rl": `*(Minor wording note: "regular languages" here means **regular expression**, as handwritten on the paper.)*
+
+Using **state elimination** on the NFA ($1 \\xrightarrow{a} 2$, $2 \\xrightarrow{b} 2$, $2 \\xrightarrow{d} 1$, $2 \\xrightarrow{c} 3$, $3 \\xrightarrow{g} 5$, $1 \\xrightarrow{e} 4$, $4 \\xrightarrow{f} 5$, accepting $*5$):
+
+1. Eliminate state $3$: $2 \\xrightarrow{cg} 5$.
+2. Eliminate state $4$: $1 \\xrightarrow{ef} 5$.
+3. Eliminate state $2$: loop on $1$ becomes $ab^*d$, and direct path $1 \\to 5$ becomes $ef + ab^*cg$.
+
+**Regular expression:**
+$$(ab^*d)^*(ef + ab^*cg)$$`,
+
   "toc-2023-2a": `From the NFA diagram:
 - $1 \\xrightarrow{a} 2$, $2 \\xrightarrow{b} 2$, $2 \\xrightarrow{d} 1$, $2 \\xrightarrow{c} 3$, $3 \\xrightarrow{g} 5$ ($*5$)
 - $1 \\xrightarrow{e} 4$, $4 \\xrightarrow{f} 5$
