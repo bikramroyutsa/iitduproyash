@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { MergedQuestion } from "@/lib/dedupe";
 import SafeLatex from "./SafeLatex";
-import { Calendar, Award, Check, ChevronDown } from "lucide-react";
+import { Calendar, Award, Check, ChevronDown, Star } from "lucide-react";
 import { withBasePath } from "@/lib/asset";
 
 function formatMarks(marks: number | string): string {
@@ -18,12 +18,16 @@ export default function QuestionCard({
   index,
   practiced = false,
   onTogglePracticed,
+  starred = false,
+  onToggleStarred,
   sampleAnswer,
 }: {
   question: MergedQuestion;
   index: number;
   practiced?: boolean;
   onTogglePracticed?: (id: string) => void;
+  starred?: boolean;
+  onToggleStarred?: (id: string) => void;
   sampleAnswer?: string;
 }) {
   const [showAnswer, setShowAnswer] = useState(false);
@@ -46,7 +50,9 @@ export default function QuestionCard({
       className={`rounded-2xl border p-5 sm:p-6 print:break-inside-avoid print:border-zinc-300 print:bg-white print:shadow-none ${
         practiced
           ? "group border-border/70 bg-muted/70 shadow-none"
-          : "group border-border bg-card shadow-xs"
+          : starred
+            ? "group border-amber-400/70 bg-amber-50/80 shadow-xs dark:border-amber-400/45 dark:bg-amber-400/[0.08]"
+            : "group border-border bg-card shadow-xs"
       }`}
     >
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
@@ -107,6 +113,23 @@ export default function QuestionCard({
               <Award className="h-3 w-3" />
               {formatMarks(sharedMarks)}
             </span>
+          )}
+
+          {onToggleStarred && (
+            <button
+              type="button"
+              onClick={() => onToggleStarred(question.id)}
+              aria-pressed={starred}
+              aria-label={starred ? "Remove important star" : "Mark as important"}
+              title={starred ? "Important — click to unstar" : "Mark as important"}
+              className={`print:hidden inline-flex h-6 w-6 items-center justify-center rounded-full border cursor-pointer ${
+                starred
+                  ? "border-amber-400 bg-amber-400/20 text-amber-600 dark:border-amber-400/70 dark:bg-amber-400/20 dark:text-amber-300"
+                  : "border-border bg-background text-muted-foreground hover:border-amber-400/70 hover:text-amber-500"
+              }`}
+            >
+              <Star className={`h-3.5 w-3.5 ${starred ? "fill-current" : ""}`} />
+            </button>
           )}
 
           {onTogglePracticed && (

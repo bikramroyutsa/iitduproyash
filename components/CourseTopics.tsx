@@ -6,8 +6,10 @@ import type { Course, TopicGroup } from "@/lib/types";
 import { mergeDuplicateQuestions } from "@/lib/dedupe";
 import { findSolution } from "@/data/sem3/solutions";
 import { usePracticed } from "@/lib/usePracticed";
+import { useStarred } from "@/lib/useStarred";
 import QuestionCard from "./QuestionCard";
 import TopicAnalysis from "./TopicAnalysis";
+import TopicScrollNav from "./TopicScrollNav";
 import ExamPaperPrintView from "./ExamPaperPrintView";
 import { EXPAND_FOR_PRINT_EVENT } from "./ExportPdfButton";
 
@@ -23,6 +25,7 @@ export default function CourseTopics({
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [selectedBatch, setSelectedBatch] = useState<string>("all");
   const { practiced, togglePracticed } = usePracticed();
+  const { starred, toggleStarred } = useStarred();
 
   useEffect(() => {
     const expandAll = () => setCollapsed({});
@@ -224,6 +227,8 @@ export default function CourseTopics({
                         index={idx}
                         practiced={practiced.has(question.id)}
                         onTogglePracticed={togglePracticed}
+                        starred={starred.has(question.id)}
+                        onToggleStarred={toggleStarred}
                         sampleAnswer={findSolution(
                           question.occurrences.map((o) => o.id)
                         )}
@@ -236,6 +241,16 @@ export default function CourseTopics({
           })}
         </div>
       </div>
+
+      {/* Minimal right-side quick scroll navigation for topics */}
+      <TopicScrollNav
+        topics={displayTopics.map((t) => ({
+          id: t.id,
+          title: t.title,
+          count: t.mergedQuestions.length,
+        }))}
+        onSelectTopic={expandAndJump}
+      />
 
       {/* Dedicated A4 exam-paper layout used only when printing/exporting PDF */}
       <ExamPaperPrintView
