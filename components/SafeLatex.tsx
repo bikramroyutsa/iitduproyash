@@ -132,6 +132,15 @@ function renderInlineMarkup(rawInput: string): string {
   let combined = "";
   let text = rawInput;
 
+  // Protect inline `code` spans first so literal `$` inside backticks never opens math mode
+  text = text.replace(/`([^`\n]+)`/g, (_, code: string) => {
+    const token = `\u0000M${mathTokens.length}\u0000`;
+    mathTokens.push(
+      `<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] border border-border">${escapeHtml(code)}</code>`
+    );
+    return token;
+  });
+
   while (text.length > 0) {
     let best: { pos: number; delim: (typeof DELIMITERS)[number] } | null = null;
     for (const delim of DELIMITERS) {
