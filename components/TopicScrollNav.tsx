@@ -75,7 +75,7 @@ export default function TopicScrollNav({
   return (
     <nav
       aria-label="Topic quick scroll"
-      className="print:hidden fixed right-4 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-1 xl:flex"
+      className="print:hidden fixed right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-1 lg:flex"
     >
       {topics.map((topic) => {
         const isActive = topic.id === activeId;
@@ -88,8 +88,8 @@ export default function TopicScrollNav({
             aria-current={isActive ? "location" : undefined}
             className="group relative flex items-center justify-end py-1.5 pl-4 cursor-pointer"
           >
-            {/* Hover tooltip on the left */}
-            <span className="pointer-events-none mr-3 max-w-[240px] truncate rounded-lg border border-border bg-card/95 px-2.5 py-1 text-xs font-medium text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-all duration-150 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100">
+            {/* Hover tooltip on the left (absolute so it doesn't widen the nav hit area) */}
+            <span className="pointer-events-none absolute right-full mr-3 max-w-[240px] truncate whitespace-nowrap rounded-lg border border-border bg-card/95 px-2.5 py-1 text-xs font-medium text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-all duration-150 translate-x-1 group-hover:translate-x-0 group-hover:opacity-100">
               {topic.title}
               <span className="ml-1.5 text-muted-foreground">({topic.count})</span>
             </span>
