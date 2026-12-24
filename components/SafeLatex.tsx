@@ -128,7 +128,8 @@ export function renderLatexToHtml(rawInput: string): string {
 }
 
 function renderInlineMarkup(rawInput: string): string {
-  let html = "";
+  const mathTokens: string[] = [];
+  let combined = "";
   let text = rawInput;
 
   while (text.length > 0) {
@@ -144,31 +145,39 @@ function renderInlineMarkup(rawInput: string): string {
     }
 
     if (!best) {
-      html += esc(text);
+      combined += text;
       break;
     }
 
     const { pos, delim } = best;
     const end = findEndOfMath(delim.right, text, pos + delim.left.length);
     if (end === -1) {
-      html += esc(text);
+      combined += text;
       break;
     }
 
-    html += esc(text.slice(0, pos));
+    combined += text.slice(0, pos);
     const math = text.slice(pos + delim.left.length, end);
+    let rendered: string;
     try {
-      html += katex.renderToString(math.trim(), {
+      rendered = katex.renderToString(math.trim(), {
         displayMode: delim.display,
         throwOnError: false,
         strict: "ignore",
       });
     } catch {
-      html += esc(text.slice(pos, end + delim.right.length));
+      rendered = escapeHtml(text.slice(pos, end + delim.right.length));
     }
+    const token = `\u0000M${mathTokens.length}\u0000`;
+    mathTokens.push(rendered);
+    combined += token;
     text = text.slice(end + delim.right.length);
   }
 
+  let html = esc(combined);
+  if (mathTokens.length > 0) {
+    html = html.replace(/\u0000M(\d+)\u0000/g, (_, idx) => mathTokens[Number(idx)] ?? "");
+  }
   return html;
 }
 
