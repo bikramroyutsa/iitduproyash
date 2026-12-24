@@ -326,7 +326,7 @@ $$\\big(aa + bb + (ab + ba)(aa + bb)^*(ab + ba)\\big)^* \\cdot \\big(b + (ab + b
 *(You can also derive it by state elimination from the 4-state parity DFA — any equivalent RE is full credit.)*`,
 
   "toc-2024-2c": `A simple regex for a valid HTTP/HTTPS URL:
-$$\\texttt{https?://(www\\.)?[a-zA-Z0-9-]+(\\.[a-zA-Z]{2,})+(/[a-zA-Z0-9\\-._~:/?\\#\\[\\]@!\\$&'()*+,;=]*)?}$$
+\`https?://(www\\.)?[a-zA-Z0-9-]+(\\.[a-zA-Z]{2,})+(/[a-zA-Z0-9\\-._~:/?#[\\]@!$&'()*+,;=]*)?\`
 
 *(In pure TOC notation, you can define $L = [a\\text{-}z]$, $D = [0\\text{-}9]$, and write $(\\text{http}(\\varepsilon + s)\\text{://})(L+D)^+(.(L+D)^+)^+(/ (L+D)^* )^*$.)*`,
 
