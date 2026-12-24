@@ -48,10 +48,12 @@ export default function QuestionCard({
   return (
     <article
       className={`rounded-2xl border p-5 sm:p-6 print:break-inside-avoid print:border-zinc-300 print:bg-white print:shadow-none ${
-        practiced
-          ? "group border-border/70 bg-muted/70 shadow-none"
-          : starred
-            ? "group border-amber-400/70 bg-amber-50/80 shadow-xs dark:border-amber-400/45 dark:bg-amber-400/[0.08]"
+        starred
+          ? practiced
+            ? "group border-amber-400/60 bg-amber-50/55 shadow-none dark:border-amber-400/40 dark:bg-amber-400/[0.06]"
+            : "group border-amber-400/70 bg-amber-50/80 shadow-xs dark:border-amber-400/45 dark:bg-amber-400/[0.08]"
+          : practiced
+            ? "group border-border/70 bg-muted/70 shadow-none"
             : "group border-border bg-card shadow-xs"
       }`}
     >
